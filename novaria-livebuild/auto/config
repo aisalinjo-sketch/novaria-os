@@ -26,8 +26,4 @@ lb config noauto \
     --memtest memtest86+ \
     --mode debian \
     --system live \
-    --security true \
-    --updates true \
-    --backports false \
-    --security-mirror "http://security.debian.org/debian-security" \
     "${@}"
