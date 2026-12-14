@@ -17,17 +17,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: false
 
       - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build live-boot live-config dpkg-dev fakeroot
-
-      - name: Build .deb packages
-        working-directory: ./novaria-branding
-        run: |
-          chmod +x packaging/create-debs.sh
-          ./packaging/create-debs.sh
 
       - name: Build ISO
         working-directory: ./novaria-livebuild

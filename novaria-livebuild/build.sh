@@ -35,24 +35,17 @@ if ! command -v lb &> /dev/null; then
     apt-get update && apt-get install -y live-build live-boot live-config
 fi
 
-# Check branding packages (created by create-debs.sh)
-echo "📦 Checking branding packages..."
-if [[ ! -d "${BRANDING_DIR}/packages" ]]; then
-    echo "❌ Branding packages not found at ${BRANDING_DIR}/packages"
-    echo "   Run create-debs.sh first (from novaria-branding/)"
-    exit 1
-fi
-
-if ! ls "${BRANDING_DIR}/packages"/*.deb >/dev/null 2>&1; then
-    echo "❌ No .deb packages found in ${BRANDING_DIR}/packages"
-    echo "   Run create-debs.sh first (from novaria-branding/)"
-    exit 1
-fi
-
-# Copy branding .deb packages to chroot packages directory
+# Check branding packages
 echo "📦 Copying branding packages..."
 mkdir -p "${BUILD_DIR}/config/packages.chroot"
-cp "${BRANDING_DIR}/packages"/*.deb "${BUILD_DIR}/config/packages.chroot/" 2>/dev/null || true
+if [[ -d "${BRANDING_DIR}/packages" ]] && ls "${BRANDING_DIR}/packages"/*.deb >/dev/null 2>&1; then
+    cp "${BRANDING_DIR}/packages"/*.deb "${BUILD_DIR}/config/packages.chroot/"
+elif ! ls "${BUILD_DIR}/config/packages.chroot"/*.deb >/dev/null 2>&1; then
+    echo "❌ No branding .deb packages found"
+    echo "   Build packages with ../novaria-branding/packaging/create-debs.sh"
+    echo "   or place them in novaria-livebuild/config/packages.chroot/"
+    exit 1
+fi
 
 # Create output directory
 mkdir -p "${OUTPUT_DIR}"
