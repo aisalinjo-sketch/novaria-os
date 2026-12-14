@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <!-- Plymouth Logo - Wordmark -->
+
+  <defs>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8E8E8"/>
+      <stop offset="100%" stop-color="#A0A0A0"/>
+    </linearGradient>
+    <linearGradient id="accentDot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#A00840"/>
+    </linearGradient>
+  </defs>
+
+  <text x="200" y="70" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="56" font-weight="500" fill="url(#textGrad)" letter-spacing="0.08em">NOVARIA OS</text>
+
+  <!-- OS tag -->
+  <text x="200" y="90" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="400" fill="#888888" letter-spacing="0.3em">O S</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+  <!-- Wallpaper 3: Accent - Cyan highlight, developer energy -->
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08080A"/>
+      <stop offset="40%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#0D0D14"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.08"/>
+      <stop offset="40%" stop-color="#00D4FF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="debianGlow" cx="85%" cy="85%" r="30%">
+      <stop offset="0%" stop-color="#D70A53" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#D70A53" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="30" cy="30" r="0.5" fill="#1A1A2E"/>
+    </pattern>
+    <linearGradient id="scanline" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bgGrad)"/>
+  <rect width="3840" height="2160" fill="url(#centerGlow)"/>
+  <rect width="3840" height="2160" fill="url(#debianGlow)"/>
+  <rect width="3840" height="2160" fill="url(#dots)"/>
+
+  <!-- Subtle scanlines (CRT nod) -->
+  <g fill="url(#scanline)">
+    <rect x="0" y="0" width="3840" height="2160"/>
+  </g>
+
+  <!-- Central geometric accent (Nova burst) -->
+  <g transform="translate(1920, 1080)" opacity="0.15">
+    <g stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-200"/>
+      <line x1="0" y1="0" x2="141" y2="-141"/>
+      <line x1="0" y1="0" x2="200" y2="0"/>
+      <line x1="0" y1="0" x2="141" y2="141"/>
+      <line x1="0" y1="0" x2="0" y2="200"/>
+      <line x1="0" y1="0" x2="-141" y2="141"/>
+      <line x1="0" y1="0" x2="-200" y2="0"/>
+      <line x1="0" y1="0" x2="-141" y2="-141"/>
+    </g>
+    <circle r="8" fill="#00D4FF"/>
+    <circle r="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Corner brackets -->
+  <g stroke="#00D4FF" stroke-width="2" stroke-linecap="square" opacity="0.3">
+    <path d="M 140 100 L 240 100 M 140 100 L 140 200"/>
+    <path d="M 3700 100 L 3600 100 M 3700 100 L 3700 200"/>
+    <path d="M 140 2060 L 240 2060 M 140 2060 L 140 1960"/>
+    <path d="M 3700 2060 L 3600 2060 M 3700 2060 L 3700 1960"/>
+  </g>
+
+  <!-- Version badge area (bottom center) -->
+  <text x="1920" y="2060" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="24" fill="#00D4FF" opacity="0.2">NOVARIA OS</text>
+</svg>

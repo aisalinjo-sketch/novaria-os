@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- System Tray Background - Matches panel, subtle separation -->
+
+  <defs>
+    <linearGradient id="trayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F0F0F"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="36" height="36" fill="url(#trayGrad)"/>
+
+  <!-- Left separator -->
+  <line x1="0" y1="4" x2="0" y2="32" stroke="#1F1F1F" stroke-width="1"/>
+
+  <!-- Right separator -->
+  <line x1="35" y1="4" x2="35" y2="32" stroke="#1F1F1F" stroke-width="1"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Splash Logo Mark - Nova Burst -->
+
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0099CC"/>
+    </linearGradient>
+    <linearGradient id="debianGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#A00840"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(64, 64)">
+    <!-- Outer rays (8) -->
+    <g stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+      <line x1="0" y1="0" x2="0" y2="-55"/>
+      <line x1="0" y1="0" x2="38.9" y2="-38.9"/>
+      <line x1="0" y1="0" x2="55" y2="0"/>
+      <line x1="0" y1="0" x2="38.9" y2="38.9"/>
+      <line x1="0" y1="0" x2="0" y2="55"/>
+      <line x1="0" y1="0" x2="-38.9" y2="38.9"/>
+      <line x1="0" y1="0" x2="-55" y2="0"/>
+      <line x1="0" y1="0" x2="-38.9" y2="-38.9"/>
+    </g>
+
+    <!-- Mid rays (8, rotated 22.5°) -->
+    <g stroke="url(#debianGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.4">
+      <line x1="0" y1="0" x2="0" y2="-44"/>
+      <line x1="0" y1="0" x2="31.1" y2="-31.1"/>
+      <line x1="0" y1="0" x2="44" y2="0"/>
+      <line x1="0" y1="0" x2="31.1" y2="31.1"/>
+      <line x1="0" y1="0" x2="0" y2="44"/>
+      <line x1="0" y1="0" x2="-31.1" y2="31.1"/>
+      <line x1="0" y1="0" x2="-44" y2="0"/>
+      <line x1="0" y1="0" x2="-31.1" y2="-31.1"/>
+    </g>
+
+    <!-- Central core -->
+    <circle r="8" fill="url(#accentGrad)"/>
+    <circle r="4" fill="#FFFFFF"/>
+
+    <!-- Debian nod: tiny swirl -->
+    <g transform="rotate(45)" opacity="0.4">
+      <path d="M 25 0 C 25 8, 18 15, 10 15 C 5 15, 0 10, 0 5 C 0 0, 5 -5, 10 -5 C 14 -5, 18 -2, 20 1" fill="none" stroke="#D70A53" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

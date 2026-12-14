@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Concept 1: "Nova" - Geometric star burst, minimal & technical -->
+  <!-- Debian red accent: #D70A53 | Dark surface: #0D0D0D | Accent cyan: #00D4FF -->
+
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0099CC"/>
+    </linearGradient>
+    <linearGradient id="debianGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#A00840"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle (subtle) -->
+  <circle cx="64" cy="64" r="60" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+
+  <!-- Core: 8-point star burst (nova/stellar reference) -->
+  <g transform="translate(64, 64)">
+    <!-- Outer rays (8) -->
+    <g stroke="url(#accentGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+      <line x1="0" y1="0" x2="0" y2="-50"/>
+      <line x1="0" y1="0" x2="35.4" y2="-35.4"/>
+      <line x1="0" y1="0" x2="50" y2="0"/>
+      <line x1="0" y1="0" x2="35.4" y2="35.4"/>
+      <line x1="0" y1="0" x2="0" y2="50"/>
+      <line x1="0" y1="0" x2="-35.4" y2="35.4"/>
+      <line x1="0" y1="0" x2="-50" y2="0"/>
+      <line x1="0" y1="0" x2="-35.4" y2="-35.4"/>
+    </g>
+
+    <!-- Mid rays (8, rotated 22.5°) -->
+    <g stroke="url(#debianGrad)" stroke-width="1" stroke-linecap="round" opacity="0.4">
+      <line x1="0" y1="0" x2="0" y2="-40"/>
+      <line x1="0" y1="0" x2="28.3" y2="-28.3"/>
+      <line x1="0" y1="0" x2="40" y2="0"/>
+      <line x1="0" y1="0" x2="28.3" y2="28.3"/>
+      <line x1="0" y1="0" x2="0" y2="40"/>
+      <line x1="0" y1="0" x2="-28.3" y2="28.3"/>
+      <line x1="0" y1="0" x2="-40" y2="0"/>
+      <line x1="0" y1="0" x2="-28.3" y2="-28.3"/>
+    </g>
+
+    <!-- Central core -->
+    <circle r="6" fill="url(#accentGrad)"/>
+    <circle r="3" fill="#FFFFFF"/>
+
+    <!-- Debian nod: tiny swirl at 45° -->
+    <g transform="rotate(45)" opacity="0.3">
+      <path d="M 25 0 C 25 8, 18 15, 10 15 C 5 15, 0 10, 0 5 C 0 0, 5 -5, 10 -5 C 14 -5, 18 -2, 20 1" fill="none" stroke="#D70A53" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

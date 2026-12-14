@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <!-- Concept 5: Full lockup - Mark + Wordmark horizontal -->
+  <!-- Uses Concept 1 mark + Concept 4 wordmark style -->
+
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0099CC"/>
+    </linearGradient>
+    <linearGradient id="debianGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#A00840"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8E8E8"/>
+      <stop offset="100%" stop-color="#A0A0A0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mark (simplified Concept 1) at 64x64 -->
+  <g transform="translate(32, 28)">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+
+    <g transform="translate(32, 32)">
+      <g stroke="url(#accentGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+        <line x1="0" y1="0" x2="0" y2="-25"/>
+        <line x1="0" y1="0" x2="17.7" y2="-17.7"/>
+        <line x1="0" y1="0" x2="25" y2="0"/>
+        <line x1="0" y1="0" x2="17.7" y2="17.7"/>
+        <line x1="0" y1="0" x2="0" y2="25"/>
+        <line x1="0" y1="0" x2="-17.7" y2="17.7"/>
+        <line x1="0" y1="0" x2="-25" y2="0"/>
+        <line x1="0" y1="0" x2="-17.7" y2="-17.7"/>
+      </g>
+      <circle r="4" fill="url(#accentGrad)"/>
+      <circle r="2" fill="#FFFFFF"/>
+
+      <!-- Debian swirl nod -->
+      <path d="M 12 0 C 12 5, 8 8, 4 8 C 1 8, -2 5, -2 2 C -2 -1, 1 -4, 4 -4 C 6 -4, 8 -2, 9 0" fill="none" stroke="#D70A53" stroke-width="1" stroke-linecap="round" opacity="0.4" transform="rotate(45)"/>
+    </g>
+  </g>
+
+  <!-- Wordmark (starts at x=110) -->
+  <g transform="translate(110, 10)">
+    <!-- N -->
+    <path d="M 0 50 L 0 0 L 28 50 L 28 0" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+    <!-- O -->
+    <ellipse cx="56" cy="25" rx="14" ry="20" fill="none" stroke="url(#textGrad)" stroke-width="3.5"/>
+    <ellipse cx="56" cy="25" rx="8" ry="13" fill="#0D0D0D"/>
+
+    <!-- V -->
+    <path d="M 86 0 L 97 50 L 108 0" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+    <!-- A -->
+    <path d="M 122 50 L 132 0 L 142 50" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M 125 32 L 139 32" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square"/>
+
+    <!-- R -->
+    <path d="M 154 50 L 154 0" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square"/>
+    <path d="M 154 0 L 171 0 L 171 20 L 154 20" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M 154 20 L 171 38" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square"/>
+
+    <!-- I -->
+    <path d="M 185 50 L 185 16" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square"/>
+    <circle cx="185" cy="6" r="4" fill="url(#debianGrad)"/>
+
+    <!-- A -->
+    <path d="M 202 50 L 212 0 L 222 50" fill="none" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M 205 32 L 219 32" stroke="url(#textGrad)" stroke-width="3.5" stroke-linecap="square"/>
+
+    <!-- OS tag -->
+    <text x="122" y="72" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="500" fill="#555" letter-spacing="0.2em">O S</text>
+  </g>
+
+  <!-- Divider line -->
+  <line x1="90" y1="20" x2="90" y2="100" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4 4"/>
+</svg>

@@ -1,0 +1,19 @@
+Package: novaria-branding
+Version: 1.0.0
+Section: metapackages
+Priority: optional
+Architecture: all
+Depends: novaria-plasma-theme, novaria-sddm-theme, novaria-ksplash-theme, novaria-lockscreen-theme, novaria-plymouth-theme, novaria-calamares-branding, novaria-grub-theme, novaria-wallpapers, novaria-design-tokens
+Maintainer: Novaria OS Team <team@novaria.example>
+Description: Novaria OS complete branding metapackage
+ Installs all Novaria OS branding components:
+  - Plasma desktop theme
+  - SDDM login theme
+  - KSplash boot splash
+  - Lock screen theme
+  - Plymouth boot splash
+  - Calamares installer branding
+  - GRUB bootloader theme
+  - Wallpapers
+  - Design tokens
+Homepage: https://novaria.example

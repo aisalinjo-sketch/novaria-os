@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640">
+  <!-- Calamares Main Window Background -->
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#0D0D0D"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#141414" stroke-width="0.5"/>
+    </pattern>
+    <radialGradient id="centerGlow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="640" fill="url(#bgGrad)"/>
+  <rect width="600" height="640" fill="url(#grid)"/>
+  <rect width="600" height="640" fill="url(#centerGlow)"/>
+
+  <!-- Corner brackets -->
+  <g stroke="#1A1A1A" stroke-width="2" stroke-linecap="square">
+    <path d="M 30 30 L 70 30 M 30 30 L 30 70"/>
+    <path d="M 570 30 L 530 30 M 570 30 L 570 70"/>
+    <path d="M 30 610 L 70 610 M 30 610 L 30 570"/>
+    <path d="M 570 610 L 530 610 M 570 610 L 570 570"/>
+  </g>
+
+  <!-- Subtle horizontal lines -->
+  <g stroke="#1A1A1A" stroke-width="0.5" opacity="0.3">
+    <line x1="60" y1="200" x2="540" y2="200"/>
+    <line x1="60" y1="440" x2="540" y2="440"/>
+  </g>
+</svg>

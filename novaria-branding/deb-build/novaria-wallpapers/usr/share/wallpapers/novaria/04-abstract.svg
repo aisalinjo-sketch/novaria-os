@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+  <!-- Wallpaper 4: Abstract - Geometric composition, "Nova" concept visualized -->
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050506"/>
+      <stop offset="50%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#08080A"/>
+    </linearGradient>
+    <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lineGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#D70A53" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="30%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="70%" cy="70%" r="35%">
+      <stop offset="0%" stop-color="#D70A53" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#D70A53" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bgGrad)"/>
+  <ellipse cx="1152" cy="648" rx="1200" ry="800" fill="url(#orb1)"/>
+  <ellipse cx="2688" cy="1512" rx="1000" ry="700" fill="url(#orb2)"/>
+
+  <!-- Diagonal composition lines -->
+  <g stroke-width="1" stroke-linecap="round">
+    <!-- Primary diagonal (cyan) -->
+    <g stroke="url(#lineGrad1)">
+      <path d="M 200 1960 L 3640 200" opacity="0.4"/>
+      <path d="M 400 1960 L 3440 200" opacity="0.2"/>
+      <path d="M 600 1960 L 3240 200" opacity="0.1"/>
+    </g>
+
+    <!-- Counter diagonal (debian red) -->
+    <g stroke="url(#lineGrad2)">
+      <path d="M 200 200 L 3640 1960" opacity="0.3"/>
+      <path d="M 400 200 L 3440 1960" opacity="0.15"/>
+      <path d="M 600 200 L 3240 1960" opacity="0.08"/>
+    </g>
+  </g>
+
+  <!-- Geometric nodes at intersections -->
+  <g fill="#00D4FF" opacity="0.3">
+    <circle cx="1920" cy="1080" r="3"/>
+    <circle cx="1200" cy="1500" r="2"/>
+    <circle cx="2640" cy="660" r="2"/>
+    <circle cx="800" cy="400" r="1.5"/>
+    <circle cx="3040" cy="1760" r="1.5"/>
+  </g>
+
+  <g fill="#D70A53" opacity="0.2">
+    <circle cx="1920" cy="1080" r="2"/>
+    <circle cx="1000" cy="400" r="1.5"/>
+    <circle cx="2840" cy="1760" r="1.5"/>
+  </g>
+
+  <!-- Central focal point -->
+  <g transform="translate(1920, 1080)">
+    <circle r="60" fill="none" stroke="#00D4FF" stroke-width="0.5" opacity="0.3"/>
+    <circle r="40" fill="none" stroke="#00D4FF" stroke-width="0.5" opacity="0.2" stroke-dasharray="8 8"/>
+    <circle r="20" fill="none" stroke="#D70A53" stroke-width="0.5" opacity="0.3"/>
+    <circle r="4" fill="#00D4FF"/>
+    <circle r="2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Minimal corner anchors -->
+  <g stroke="#1A1A1A" stroke-width="1" stroke-linecap="square" opacity="0.5">
+    <path d="M 80 80 L 160 80 M 80 80 L 80 160"/>
+    <path d="M 3760 80 L 3680 80 M 3760 80 L 3760 160"/>
+    <path d="M 80 2080 L 160 2080 M 80 2080 L 80 2000"/>
+    <path d="M 3760 2080 L 3680 2080 M 3760 2080 L 3760 2000"/>
+  </g>
+
+  <!-- Subtle "N" suggestion in negative space -->
+  <g transform="translate(1920, 1080)" opacity="0.03">
+    <path d="M -120 -80 L -120 80 L 120 -80 L 120 80" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

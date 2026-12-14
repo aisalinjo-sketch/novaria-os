@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Plymouth Logo Mark - Nova Burst -->
+
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0099CC"/>
+    </linearGradient>
+    <linearGradient id="debianGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#A00840"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(64, 64)">
+    <!-- Outer rays (8) -->
+    <g stroke="url(#accentGrad)" stroke-width="3" stroke-linecap="round" opacity="0.8">
+      <line x1="0" y1="0" x2="0" y2="-55"/>
+      <line x1="0" y1="0" x2="38.9" y2="-38.9"/>
+      <line x1="0" y1="0" x2="55" y2="0"/>
+      <line x1="0" y1="0" x2="38.9" y2="38.9"/>
+      <line x1="0" y1="0" x2="0" y2="55"/>
+      <line x1="0" y1="0" x2="-38.9" y2="38.9"/>
+      <line x1="0" y1="0" x2="-55" y2="0"/>
+      <line x1="0" y1="0" x2="-38.9" y2="-38.9"/>
+    </g>
+
+    <!-- Mid rays (8, rotated 22.5°) -->
+    <g stroke="url(#debianGrad)" stroke-width="2" stroke-linecap="round" opacity="0.5">
+      <line x1="0" y1="0" x2="0" y2="-44"/>
+      <line x1="0" y1="0" x2="31.1" y2="-31.1"/>
+      <line x1="0" y1="0" x2="44" y2="0"/>
+      <line x1="0" y1="0" x2="31.1" y2="31.1"/>
+      <line x1="0" y1="0" x2="0" y2="44"/>
+      <line x1="0" y1="0" x2="-31.1" y2="31.1"/>
+      <line x1="0" y1="0" x2="-44" y2="0"/>
+      <line x1="0" y1="0" x2="-31.1" y2="-31.1"/>
+    </g>
+
+    <!-- Central core -->
+    <circle r="10" fill="url(#accentGrad)"/>
+    <circle r="5" fill="#FFFFFF"/>
+
+    <!-- Debian nod: tiny swirl -->
+    <g transform="rotate(45)" opacity="0.5">
+      <path d="M 28 0 C 28 9, 20 17, 11 17 C 6 17, 0 11, 0 6 C 0 0, 6 -6, 11 -6 C 15 -6, 20 -3, 22 1" fill="none" stroke="#D70A53" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

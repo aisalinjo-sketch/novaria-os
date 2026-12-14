@@ -1,0 +1,11 @@
+Package: novaria-design-tokens
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: 
+Maintainer: Novaria OS Team <team@novaria.example>
+Description: Novaria OS design tokens (CSS custom properties)
+ Novaria OS branding - minimal technical aesthetic for Debian-based distribution.
+ Debian refined for developers.
+Homepage: https://novaria.example

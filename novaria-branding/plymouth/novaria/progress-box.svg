@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 12">
+  <!-- Progress Box Background -->
+
+  <rect x="0" y="0" width="200" height="12" rx="6" fill="#0D0D0D" stroke="#1F1F1F" stroke-width="1"/>
+</svg>

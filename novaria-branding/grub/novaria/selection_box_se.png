@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <!-- GRUB Selection Box - SE corner -->
+  <defs>
+    <linearGradient id="selGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF0A"/>
+      <stop offset="100%" stop-color="#00D4FF26"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="20" height="20" fill="url(#selGrad)"/>
+  <path d="M 19.5 0.5 L 0.5 0.5 L 0.5 19.5" fill="none" stroke="#00D4FF" stroke-width="1"/>
+</svg>

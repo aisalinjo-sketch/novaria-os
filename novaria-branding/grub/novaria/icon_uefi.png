@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- GRUB UEFI Icon - Chip/settings -->
+
+  <defs>
+    <linearGradient id="uefiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#CC9200"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="20" height="20" rx="3" fill="url(#uefiGrad)"/>
+  <rect x="10" y="10" width="12" height="12" rx="1" fill="#0D0D0D"/>
+  <g stroke="#FFB800" stroke-width="1.5" stroke-linecap="round">
+    <line x1="10" y1="14" x2="22" y2="14"/>
+    <line x1="10" y1="18" x2="18" y2="18"/>
+  </g>
+  <g stroke="#FFB800" stroke-width="2" stroke-linecap="round">
+    <line x1="14" y1="6" x2="14" y2="4"/>
+    <line x1="18" y1="6" x2="18" y2="4"/>
+    <line x1="14" y1="28" x2="14" y2="30"/>
+    <line x1="18" y1="28" x2="18" y2="30"/>
+    <line x1="6" y1="14" x2="4" y2="14"/>
+    <line x1="6" y1="18" x2="4" y2="18"/>
+    <line x1="28" y1="14" x2="30" y2="14"/>
+    <line x1="28" y1="18" x2="30" y2="18"/>
+  </g>
+</svg>

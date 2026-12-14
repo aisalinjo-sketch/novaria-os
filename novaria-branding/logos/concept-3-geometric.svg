@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Concept 3: "Orbit" - Geometric N formed by orbital paths, minimal -->
+  <!-- Clean geometric construction, scalable to favicon size -->
+
+  <defs>
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0088CC"/>
+    </linearGradient>
+    <linearGradient id="orbitGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D70A53"/>
+      <stop offset="100%" stop-color="#FF3366"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(64, 64)">
+    <!-- Outer orbit ring -->
+    <circle r="52" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+
+    <!-- Orbital paths forming abstract N -->
+    <!-- Left vertical stroke -->
+    <path d="M -28 -32 L -28 32" fill="none" stroke="url(#orbitGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4"/>
+
+    <!-- Diagonal stroke -->
+    <path d="M -28 32 L 28 -32" fill="none" stroke="url(#orbitGrad2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4"/>
+
+    <!-- Right vertical stroke -->
+    <path d="M 28 -32 L 28 32" fill="none" stroke="url(#orbitGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 4"/>
+
+    <!-- Orbiting nodes (3 on each path) -->
+    <g fill="url(#orbitGrad)">
+      <circle cx="-28" cy="-32" r="4"/>
+      <circle cx="-28" cy="0" r="4"/>
+      <circle cx="-28" cy="32" r="4"/>
+      <circle cx="0" cy="0" r="4" fill="url(#orbitGrad2)"/>
+      <circle cx="28" cy="-32" r="4"/>
+      <circle cx="28" cy="0" r="4"/>
+      <circle cx="28" cy="32" r="4"/>
+    </g>
+
+    <!-- Center accent dot -->
+    <circle r="3" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+</svg>

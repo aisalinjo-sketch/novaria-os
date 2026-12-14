@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
+  <!-- Wallpaper 2: Light - Clean, minimal, high contrast for daylight use -->
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#F0F0F0"/>
+    </linearGradient>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#E0E0E0" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0099CC" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#0099CC" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#0099CC" stop-opacity="0.12"/>
+      <stop offset="90%" stop-color="#0099CC" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0099CC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#bgGrad)"/>
+  <rect width="3840" height="2160" fill="url(#grid)"/>
+
+  <g stroke="url(#accentLine)" stroke-width="1">
+    <line x1="0" y1="720" x2="3840" y2="720" opacity="0.4"/>
+    <line x1="0" y1="1080" x2="3840" y2="1080" opacity="0.6"/>
+    <line x1="0" y1="1440" x2="3840" y2="1440" opacity="0.4"/>
+  </g>
+
+  <rect width="3840" height="2160" fill="url(#vignette)"/>
+
+  <g stroke="#CCCCCC" stroke-width="1.5" stroke-linecap="square">
+    <path d="M 120 80 L 200 80 M 120 80 L 120 160"/>
+    <path d="M 3720 80 L 3640 80 M 3720 80 L 3720 160"/>
+    <path d="M 120 2080 L 200 2080 M 120 2080 L 120 2000"/>
+    <path d="M 3720 2080 L 3640 2080 M 3720 2080 L 3720 2000"/>
+  </g>
+
+  <g transform="translate(3700, 2040) scale(0.8)" opacity="0.12">
+    <path d="M 0 0 C 0 10, -8 18, -18 18 C -24 18, -29 12, -29 6 C -29 0, -24 -6, -18 -6 C -14 -6, -8 -3, -6 0" fill="none" stroke="#D70A53" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

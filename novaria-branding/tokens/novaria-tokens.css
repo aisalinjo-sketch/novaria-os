@@ -1,0 +1,310 @@
+/**
+ * Novaria OS Design Tokens
+ * Debian-based | Minimal & Technical | Developer-first
+ * Single source of truth for all themes (Plasma, SDDM, Plymouth, GRUB, Calamares)
+ */
+
+:root {
+  /* ==========================================================================
+     BRAND IDENTITY
+     ========================================================================== */
+  --brand-name: "Novaria OS";
+  --brand-tagline: "Debian refined for developers";
+  --brand-url: "https://novaria.example";
+
+  /* ==========================================================================
+     COLOR PALETTE
+     ========================================================================== */
+
+  /* -- Core Surfaces (Dark-first, minimal) -- */
+  --color-bg-deep:        #0A0A0A;   /* Base background */
+  --color-bg:             #0D0D0D;   /* Primary surface */
+  --color-bg-elevated:    #141414;   /* Cards, panels */
+  --color-bg-overlay:     #1A1A1A;   /* Modals, dropdowns */
+  --color-bg-hover:       #1E1E1E;   /* Hover states */
+  --color-bg-active:      #252525;   /* Active/pressed */
+
+  /* -- Borders & Dividers -- */
+  --color-border:         #1F1F1F;   /* Default border */
+  --color-border-subtle:  #181818;   /* Hairline borders */
+  --color-border-focus:   #00D4FF;   /* Focus ring */
+
+  /* -- Text & Content -- */
+  --color-text:           #E8E8E8;   /* Primary text */
+  --color-text-muted:     #888888;   /* Secondary text */
+  --color-text-subtle:    #555555;   /* Placeholders, disabled */
+  --color-text-inverse:   #0A0A0A;   /* On accent backgrounds */
+
+  /* -- Brand Accents -- */
+  --color-accent-primary: #FF8C00;   /* Orange - primary actions, links, focus */
+  --color-accent-hover:   #E67300;   /* Hover state */
+  --color-accent-press:   #CC6600;   /* Pressed state */
+  --color-accent-muted:   #FF8C0026; /* 15% opacity for backgrounds */
+
+  /* -- Debian Heritage Accent -- */
+  --color-debian:         #D70A53;   /* Debian red - heritage nod */
+  --color-debian-hover:   #FF3366;
+  --color-debian-press:   #A00840;
+  --color-debian-muted:   #D70A531A; /* 10% opacity */
+
+  /* -- Semantic Colors -- */
+  --color-success:        #00CC66;
+  --color-success-muted:  #00CC661A;
+  --color-warning:        #FFB800;
+  --color-warning-muted:  #FFB8001A;
+  --color-error:          #FF4444;
+  --color-error-muted:    #FF44441A;
+  --color-info:           #00D4FF;
+  --color-info-muted:     #00D4FF1A;
+
+  /* -- Terminal ANSI Palette (for Konsole, terminal apps) -- */
+  --ansi-black:           #0D0D0D;
+  --ansi-red:             #FF4444;
+  --ansi-green:           #00CC66;
+  --ansi-yellow:          #FFB800;
+  --ansi-blue:            #FF8C00;
+  --ansi-magenta:         #D70A53;
+  --ansi-cyan:            #00CCCC;
+  --ansi-white:           #E8E8E8;
+  --ansi-bright-black:    #3A3A3A;
+  --ansi-bright-red:      #FF6666;
+  --ansi-bright-green:    #33DD77;
+  --ansi-bright-yellow:   #FFCC33;
+  --ansi-bright-blue:     #FFB340;
+  --ansi-bright-magenta:  #FF3366;
+  --ansi-bright-cyan:     #33DDDD;
+  --ansi-bright-white:    #FFFFFF;
+
+  /* ==========================================================================
+     TYPOGRAPHY
+     ========================================================================== */
+
+  /* Font Families */
+  --font-mono:     'JetBrains Mono', 'Fira Code', 'SF Mono', 'Monospace';
+  --font-ui:       'IBM Plex Sans', 'Inter', 'system-ui', 'sans-serif';
+  --font-display:  'IBM Plex Mono', 'JetBrains Mono', 'Monospace';
+
+  /* Font Sizes (rem-based, 1rem = 16px base) */
+  --text-xs:       0.6875rem;  /* 11px */
+  --text-sm:       0.8125rem;  /* 13px */
+  --text-base:     0.9375rem;  /* 15px */
+  --text-md:       1rem;       /* 16px */
+  --text-lg:       1.125rem;   /* 18px */
+  --text-xl:       1.375rem;   /* 22px */
+  --text-2xl:      1.75rem;    /* 28px */
+  --text-3xl:      2.25rem;    /* 36px */
+  --text-4xl:      3rem;       /* 48px */
+
+  /* Font Weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold:   700;
+
+  /* Line Heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.4;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-code:   1.7;
+
+  /* Letter Spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.02em;
+  --tracking-wider:  0.1em;
+  --tracking-mono:   0.05em;
+
+  /* ==========================================================================
+     SPACING & LAYOUT
+     ========================================================================== */
+
+  /* Base unit: 4px */
+  --space-0:   0;
+  --space-1:   0.25rem;   /* 4px */
+  --space-2:   0.5rem;    /* 8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+
+  /* Border Radius (sharp for technical/minimal) */
+  --radius-none:   0;
+  --radius-xs:     2px;
+  --radius-sm:     4px;
+  --radius-md:     6px;
+  --radius-lg:     8px;
+  --radius-xl:     12px;
+  --radius-2xl:    16px;
+  --radius-full:   9999px;
+
+  /* ==========================================================================
+     SHADOWS & DEPTH
+     ========================================================================== */
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm:   0 2px 4px rgba(0,0,0,0.35);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:   0 8px 24px rgba(0,0,0,0.45);
+  --shadow-xl:   0 16px 48px rgba(0,0,0,0.5);
+  --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent-primary);
+  --shadow-accent: 0 4px 16px rgba(255, 140, 0, 0.3);
+
+  /* ==========================================================================
+     TRANSITIONS & MOTION
+     ========================================================================== */
+  --duration-instant: 0ms;
+  --duration-fast:    100ms;
+  --duration-normal:  200ms;
+  --duration-slow:    300ms;
+  --duration-slower:  500ms;
+
+  --ease-linear:     linear;
+  --ease-out:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ==========================================================================
+     Z-INDEX SCALE
+     ========================================================================== */
+  --z-base:      0;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-overlay:   300;
+  --z-modal:     400;
+  --z-popover:   500;
+  --z-tooltip:   600;
+  --z-toast:     700;
+
+  /* ==========================================================================
+     BREAKPOINTS (for responsive Plasma components)
+     ========================================================================== */
+  --bp-sm:   480px;
+  --bp-md:   768px;
+  --bp-lg:   1024px;
+  --bp-xl:   1440px;
+  --bp-2xl:  1920px;
+
+  /* ==========================================================================
+     PLASMA-SPECIFIC TOKENS
+     ========================================================================== */
+  --panel-height:           36px;
+  --panel-height-large:     44px;
+  --task-manager-height:    40px;
+  --system-tray-icon-size:  22px;
+  --widget-spacing:         8px;
+  --window-border-width:    1px;
+  --window-radius:          6px;
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES (for apps that need it)
+   ========================================================================== */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-deep:        #F5F5F5;
+    --color-bg:             #FFFFFF;
+    --color-bg-elevated:    #FAFAFA;
+    --color-bg-overlay:     #F0F0F0;
+    --color-bg-hover:       #E8E8E8;
+    --color-bg-active:      #E0E0E0;
+
+    --color-border:         #E0E0E0;
+    --color-border-subtle:  #EAEAEA;
+
+    --color-text:           #1A1A1A;
+    --color-text-muted:     #666666;
+    --color-text-subtle:    #999999;
+    --color-text-inverse:   #FFFFFF;
+
+    --ansi-black:           #1A1A1A;
+    --ansi-white:           #E8E8E8;
+    --ansi-bright-black:    #555555;
+    --ansi-bright-white:    #FFFFFF;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE
+   ========================================================================== */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border:         #333333;
+    --color-border-focus:   #FFAA00;
+    --color-accent-primary: #FFAA00;
+    --color-debian:         #FF0066;
+    --shadow-focus:         0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-accent-primary);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:    0ms;
+    --duration-normal:  0ms;
+    --duration-slow:    0ms;
+    --duration-slower:  0ms;
+  }
+}
+
+/* ==========================================================================
+   UTILITY CLASSES (for direct HTML/CSS usage)
+   ========================================================================== */
+.novaria-font-mono     { font-family: var(--font-mono); }
+.novaria-font-ui       { font-family: var(--font-ui); }
+.novaria-font-display  { font-family: var(--font-display); }
+
+.novaria-text-xs       { font-size: var(--text-xs); }
+.novaria-text-sm       { font-size: var(--text-sm); }
+.novaria-text-base     { font-size: var(--text-base); }
+.novaria-text-md       { font-size: var(--text-md); }
+.novaria-text-lg       { font-size: var(--text-lg); }
+.novaria-text-xl       { font-size: var(--text-xl); }
+.novaria-text-2xl      { font-size: var(--text-2xl); }
+.novaria-text-3xl      { font-size: var(--text-3xl); }
+.novaria-text-4xl      { font-size: var(--text-4xl); }
+
+.novaria-weight-normal     { font-weight: var(--weight-normal); }
+.novaria-weight-medium     { font-weight: var(--weight-medium); }
+.novaria-weight-semibold   { font-weight: var(--weight-semibold); }
+.novaria-weight-bold       { font-weight: var(--weight-bold); }
+
+.novaria-color-text        { color: var(--color-text); }
+.novaria-color-text-muted  { color: var(--color-text-muted); }
+.novaria-color-text-subtle { color: var(--color-text-subtle); }
+.novaria-color-accent      { color: var(--color-accent-primary); }
+.novaria-color-debian      { color: var(--color-debian); }
+.novaria-color-success     { color: var(--color-success); }
+.novaria-color-warning     { color: var(--color-warning); }
+.novaria-color-error       { color: var(--color-error); }
+
+.novaria-bg           { background-color: var(--color-bg); }
+.novaria-bg-elevated  { background-color: var(--color-bg-elevated); }
+.novaria-bg-overlay   { background-color: var(--color-bg-overlay); }
+.novaria-bg-accent    { background-color: var(--color-accent-primary); color: var(--color-text-inverse); }
+.novaria-bg-debian    { background-color: var(--color-debian); color: var(--color-text-inverse); }
+.novaria-bg-accent-muted { background-color: var(--color-accent-muted); }
+
+.novaria-border       { border: 1px solid var(--color-border); }
+.novaria-border-focus { border: 1px solid var(--color-border-focus); }
+
+.novaria-radius-sm    { border-radius: var(--radius-sm); }
+.novaria-radius-md    { border-radius: var(--radius-md); }
+.novaria-radius-lg    { border-radius: var(--radius-lg); }
+.novaria-radius-full  { border-radius: var(--radius-full); }
+
+.novaria-shadow-sm       { box-shadow: var(--shadow-sm); }
+.novaria-shadow-md       { box-shadow: var(--shadow-md); }
+.novaria-shadow-lg       { box-shadow: var(--shadow-lg); }
+.novaria-shadow-focus    { box-shadow: var(--shadow-focus); }
+.novaria-shadow-accent   { box-shadow: var(--shadow-accent); }
+
+.novaria-transition-fast { transition: all var(--duration-fast) var(--ease-out); }
+.novaria-transition      { transition: all var(--duration-normal) var(--ease-out); }

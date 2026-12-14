@@ -1,0 +1,342 @@
+/*
+  Novaria OS Plymouth Theme
+  Minimal technical boot splash
+  Nova burst animation with progress indicator
+*/
+
+// ============================================================================
+// Configuration
+// ============================================================================
+var logo_image = Image("logo.png");
+var logo_mark_image = Image("logo-mark.png");
+var progress_box_image = Image("progress-box.png");
+var progress_bar_image = Image("progress-bar.png");
+var background_image = Image("background.png");
+var spinner_image = Image("spinner.png");
+
+var screen_width = Window.GetWidth();
+var screen_height = Window.GetHeight();
+
+// Colors
+var bg_color = { r: 0.04, g: 0.04, b: 0.04 };        // #0A0A0A
+var accent_color = { r: 0.0, g: 0.83, b: 1.0 };       // #00D4FF
+var debian_color = { r: 0.84, g: 0.04, b: 0.33 };     // #D70A53
+var text_color = { r: 0.91, g: 0.91, b: 0.91 };       // #E8E8E8
+var muted_color = { r: 0.53, g: 0.53, b: 0.53 };      // #888888
+
+// ============================================================================
+// Background
+// ============================================================================
+var background_sprite = Sprite();
+background_sprite.SetImage(background_image);
+background_sprite.SetPosition(0, 0, screen_width, screen_height);
+background_sprite.SetZOrder(-100);
+
+// Vignette overlay
+var vignette = Sprite();
+vignette.SetImage(Image("vignette.png"));
+vignette.SetPosition(0, 0, screen_width, screen_height);
+vignette.SetZOrder(-50);
+
+// ============================================================================
+// Logo Animation (Nova Burst)
+// ============================================================================
+var logo_sprite = Sprite();
+logo_sprite.SetImage(logo_image);
+var logo_width = logo_image.GetWidth();
+var logo_height = logo_image.GetHeight();
+var logo_x = (screen_width - logo_width) / 2;
+var logo_y = (screen_height - logo_height) / 2 - 60;
+logo_sprite.SetPosition(logo_x, logo_y, logo_width, logo_height);
+logo_sprite.SetZOrder(10);
+
+var logo_mark_sprite = Sprite();
+logo_mark_sprite.SetImage(logo_mark_image);
+var mark_size = 120;
+var mark_x = (screen_width - mark_size) / 2;
+var mark_y = logo_y - mark_size - 40;
+logo_mark_sprite.SetPosition(mark_x, mark_y, mark_size, mark_size);
+logo_mark_sprite.SetZOrder(10);
+logo_mark_sprite.SetOpacity(0);
+
+// Animation state
+var animation_phase = 0; // 0: mark expand, 1: logo fade in, 2: idle
+var animation_time = 0;
+var mark_scale = 0.3;
+var mark_opacity = 0;
+var logo_opacity = 0;
+
+// Nova burst rays
+var rays = [];
+var num_rays = 16;
+for (var i = 0; i < num_rays; i++) {
+    var ray = Sprite();
+    ray.SetImage(Image("ray.png"));
+    var ray_len = 200;
+    ray.SetPosition(screen_width/2, screen_height/2, 2, ray_len);
+    ray.SetAnchor(0.5, 1.0);
+    ray.SetAngle(i * (360 / num_rays));
+    ray.SetZOrder(5);
+    ray.SetOpacity(0);
+    rays.push(ray);
+}
+
+// ============================================================================
+// Text Elements
+// ============================================================================
+var version_text = Text({
+    text: "Novaria OS 1.0",
+    font: "JetBrains Mono",
+    size: 16,
+    color: text_color,
+    x: (screen_width - 180) / 2,
+    y: logo_y + logo_height + 30,
+    opacity: 0
+});
+
+var tagline_text = Text({
+    text: "Debian refined for developers",
+    font: "IBM Plex Sans",
+    size: 13,
+    color: muted_color,
+    x: (screen_width - 300) / 2,
+    y: logo_y + logo_height + 55,
+    opacity: 0
+});
+
+var status_text = Text({
+    text: "",
+    font: "JetBrains Mono",
+    size: 12,
+    color: accent_color,
+    x: (screen_width - 400) / 2,
+    y: screen_height - 140,
+    opacity: 0
+});
+
+// ============================================================================
+// Progress Bar
+// ============================================================================
+var progress_width = screen_width * 0.5;
+var progress_height = 4;
+var progress_x = (screen_width - progress_width) / 2;
+var progress_y = screen_height - 80;
+
+var progress_box_sprite = Sprite();
+progress_box_sprite.SetImage(progress_box_image);
+progress_box_sprite.SetPosition(progress_x - 4, progress_y - 4, progress_width + 8, progress_height + 8);
+progress_box_sprite.SetZOrder(20);
+progress_box_sprite.SetOpacity(0);
+
+var progress_bar_sprite = Sprite();
+progress_bar_sprite.SetImage(progress_bar_image);
+progress_bar_sprite.SetPosition(progress_x, progress_y, 0, progress_height);
+progress_bar_sprite.SetZOrder(21);
+progress_bar_sprite.SetOpacity(0);
+
+// Progress text
+var progress_text = Text({
+    text: "0%",
+    font: "JetBrains Mono",
+    size: 11,
+    color: muted_color,
+    x: progress_x + progress_width + 16,
+    y: progress_y + 2,
+    opacity: 0
+});
+
+// ============================================================================
+// Spinner (fallback)
+// ============================================================================
+var spinner_sprite = Sprite();
+spinner_sprite.SetImage(spinner_image);
+var spinner_size = 32;
+spinner_sprite.SetPosition((screen_width - spinner_size) / 2, progress_y + 20, spinner_size, spinner_size);
+spinner_sprite.SetZOrder(30);
+spinner_sprite.SetOpacity(0);
+var spinner_angle = 0;
+
+// ============================================================================
+// Corner Brackets (Technical Aesthetic)
+// ============================================================================
+function drawBracket(x, y, w, h, flipped_x, flipped_y) {
+    var bracket = Sprite();
+    bracket.SetImage(Image("bracket-" + (flipped_x ? "r" : "l") + (flipped_y ? "b" : "t") + ".png"));
+    bracket.SetPosition(x, y, w, h);
+    bracket.SetZOrder(50);
+    bracket.SetOpacity(0.3);
+    return bracket;
+}
+
+var brackets = [
+    drawBracket(40, 40, 40, 40, false, false),
+    drawBracket(screen_width - 80, 40, 40, 40, true, false),
+    drawBracket(40, screen_height - 80, 40, 40, false, true),
+    drawBracket(screen_width - 80, screen_height - 80, 40, 40, true, true)
+];
+
+// ============================================================================
+// Animation Loop
+// ============================================================================
+function refresh_callback() {
+    animation_time += 1/60; // ~60fps
+
+    // Phase 0: Nova burst mark expansion (0-1.5s)
+    if (animation_phase == 0) {
+        var t = Math.min(animation_time / 1.5, 1.0);
+        var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+
+        mark_scale = 0.3 + eased * 1.2; // 0.3 -> 1.5
+        mark_opacity = eased;
+        logo_mark_sprite.SetScale(mark_scale, mark_scale);
+        logo_mark_sprite.SetOpacity(mark_opacity);
+
+        // Ray burst
+        for (var i = 0; i < num_rays; i++) {
+            var ray_t = Math.max(0, (t - 0.2) / 0.5);
+            var ray_eased = 1 - Math.pow(1 - ray_t, 2);
+            rays[i].SetOpacity(ray_eased * 0.6);
+            rays[i].SetScale(1.0, ray_eased);
+        }
+
+        if (t >= 1.0) {
+            animation_phase = 1;
+        }
+    }
+    // Phase 1: Logo fade in (1.5-2.5s)
+    else if (animation_phase == 1) {
+        var t = Math.min((animation_time - 1.5) / 1.0, 1.0);
+        var eased = t * t; // easeInQuad
+
+        logo_opacity = eased;
+        logo_sprite.SetOpacity(logo_opacity);
+
+        // Fade out rays
+        for (var i = 0; i < num_rays; i++) {
+            rays[i].SetOpacity((1 - t) * 0.6);
+        }
+
+        // Fade in text
+        version_text.opacity = eased;
+        tagline_text.opacity = eased * 0.8;
+
+        if (t >= 1.0) {
+            animation_phase = 2;
+        }
+    }
+    // Phase 2: Idle with subtle pulse
+    else {
+        var pulse = Math.sin(animation_time * 2) * 0.05 + 1.0;
+        logo_mark_sprite.SetScale(pulse, pulse);
+
+        // Slow rotation of rays
+        for (var i = 0; i < num_rays; i++) {
+            rays[i].SetAngle(i * (360 / num_rays) + animation_time * 5);
+            rays[i].SetOpacity(0.15 + Math.sin(animation_time * 3 + i) * 0.05);
+        }
+
+        spinner_angle += 4;
+        spinner_sprite.SetAngle(spinner_angle);
+    }
+
+    // Update progress from Plymouth
+    var progress = Plymouth.GetBootProgress();
+    if (progress >= 0) {
+        var bar_width = progress * progress_width;
+        progress_bar_sprite.SetPosition(progress_x, progress_y, bar_width, progress_height);
+        progress_bar_sprite.SetOpacity(1);
+        progress_box_sprite.SetOpacity(1);
+        progress_text.text = Math.round(progress * 100) + "%";
+        progress_text.opacity = 1;
+
+        // Status messages based on progress
+        if (progress < 0.1) status_text.text = "Initializing hardware...";
+        else if (progress < 0.3) status_text.text = "Loading kernel modules...";
+        else if (progress < 0.5) status_text.text = "Starting system services...";
+        else if (progress < 0.7) status_text.text = "Mounting filesystems...";
+        else if (progress < 0.9) status_text.text = "Starting graphical target...";
+        else status_text.text = "Ready";
+        status_text.opacity = 1;
+    } else {
+        // No progress info - show spinner
+        progress_box_sprite.SetOpacity(0);
+        progress_bar_sprite.SetOpacity(0);
+        progress_text.opacity = 0;
+        spinner_sprite.SetOpacity(1);
+    }
+}
+
+// ============================================================================
+// Message Callbacks
+// ============================================================================
+function message_callback(text) {
+    status_text.text = text;
+    status_text.opacity = 1;
+}
+
+function progress_callback(duration, progress) {
+    // Handled in refresh_callback via Plymouth.GetBootProgress()
+}
+
+function quit_callback() {
+    // Fade out
+    for (var i = 0; i < num_rays; i++) {
+        rays[i].SetOpacity(0);
+    }
+    logo_sprite.SetOpacity(0);
+    logo_mark_sprite.SetOpacity(0);
+    version_text.opacity = 0;
+    tagline_text.opacity = 0;
+    progress_box_sprite.SetOpacity(0);
+    progress_bar_sprite.SetOpacity(0);
+    progress_text.opacity = 0;
+    spinner_sprite.SetOpacity(0);
+    status_text.opacity = 0;
+    for (var i = 0; i < brackets.length; i++) {
+        brackets[i].SetOpacity(0);
+    }
+}
+
+// ============================================================================
+// Window Resize Handler
+// ============================================================================
+function resize_callback() {
+    screen_width = Window.GetWidth();
+    screen_height = Window.GetHeight();
+
+    // Reposition elements
+    logo_x = (screen_width - logo_width) / 2;
+    logo_y = (screen_height - logo_height) / 2 - 60;
+    logo_sprite.SetPosition(logo_x, logo_y);
+
+    mark_x = (screen_width - mark_size) / 2;
+    mark_y = logo_y - mark_size - 40;
+    logo_mark_sprite.SetPosition(mark_x, mark_y);
+
+    for (var i = 0; i < num_rays; i++) {
+        rays[i].SetPosition(screen_width/2, screen_height/2);
+    }
+
+    version_text.x = (screen_width - version_text.width) / 2;
+    version_text.y = logo_y + logo_height + 30;
+
+    tagline_text.x = (screen_width - tagline_text.width) / 2;
+    tagline_text.y = logo_y + logo_height + 55;
+
+    progress_x = (screen_width - progress_width) / 2;
+    progress_y = screen_height - 80;
+    progress_box_sprite.SetPosition(progress_x - 4, progress_y - 4);
+    progress_bar_sprite.SetPosition(progress_x, progress_y);
+    progress_text.x = progress_x + progress_width + 16;
+    progress_text.y = progress_y + 2;
+
+    spinner_sprite.SetPosition((screen_width - spinner_size) / 2, progress_y + 20);
+
+    brackets[0].SetPosition(40, 40);
+    brackets[1].SetPosition(screen_width - 80, 40);
+    brackets[2].SetPosition(40, screen_height - 80);
+    brackets[3].SetPosition(screen_width - 80, screen_height - 80);
+
+    background_sprite.SetPosition(0, 0, screen_width, screen_height);
+    vignette.SetPosition(0, 0, screen_width, screen_height);
+}

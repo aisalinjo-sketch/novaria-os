@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Novaria
+Description=Minimal technical boot splash for Novaria OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/novaria
+ScriptFile=/usr/share/plymouth/themes/novaria/novaria.script

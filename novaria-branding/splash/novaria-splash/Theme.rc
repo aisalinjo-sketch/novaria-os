@@ -1,0 +1,8 @@
+[Theme]
+Name=Novaria Splash
+Description=Minimal technical boot splash for Novaria OS
+Author=Novaria OS Team
+Version=1.0.0
+License=GPL-3.0-or-later
+Engine=QML
+File=Splash.qml

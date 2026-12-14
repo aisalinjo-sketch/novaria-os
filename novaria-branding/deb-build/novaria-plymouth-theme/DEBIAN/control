@@ -1,0 +1,11 @@
+Package: novaria-plymouth-theme
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: plymouth (>= 0.9.5)
+Maintainer: Novaria OS Team <team@novaria.example>
+Description: Novaria Plymouth boot splash theme
+ Novaria OS branding - minimal technical aesthetic for Debian-based distribution.
+ Debian refined for developers.
+Homepage: https://novaria.example

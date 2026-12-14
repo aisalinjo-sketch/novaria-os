@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- GRUB Windows Icon - Four panes -->
+
+  <defs>
+    <linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078D7"/>
+      <stop offset="100%" stop-color="#005A9E"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(4, 4)">
+    <rect x="0" y="0" width="12" height="12" rx="1" fill="url(#winGrad)" opacity="0.9"/>
+    <rect x="14" y="0" width="12" height="12" rx="1" fill="url(#winGrad)" opacity="0.7"/>
+    <rect x="0" y="14" width="12" height="12" rx="1" fill="url(#winGrad)" opacity="0.5"/>
+    <rect x="14" y="14" width="12" height="12" rx="1" fill="url(#winGrad)" opacity="0.3"/>
+  </g>
+</svg>

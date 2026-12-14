@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <!-- Tooltip - Sharp corners, technical style -->
+
+  <defs>
+    <linearGradient id="tipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#141414"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Main tooltip body (sharp corners) -->
+  <rect x="0" y="0" width="200" height="60" fill="url(#tipGrad)" filter="url(#shadow)"/>
+
+  <!-- Top accent line -->
+  <line x1="0" y1="0" x2="200" y2="0" stroke="#00D4FF" stroke-width="2"/>
+
+  <!-- Subtle border -->
+  <rect x="0.5" y="0.5" width="199" height="59" fill="none" stroke="#1F1F1F" stroke-width="1"/>
+</svg>

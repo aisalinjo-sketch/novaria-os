@@ -1,0 +1,11 @@
+Package: novaria-grub-theme
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: grub-common (>= 2.06)
+Maintainer: Novaria OS Team <team@novaria.example>
+Description: Novaria GRUB bootloader theme
+ Novaria OS branding - minimal technical aesthetic for Debian-based distribution.
+ Debian refined for developers.
+Homepage: https://novaria.example

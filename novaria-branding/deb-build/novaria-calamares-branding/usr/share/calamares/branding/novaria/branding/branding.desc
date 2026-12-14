@@ -1,0 +1,8 @@
+---
+componentName: "branding"
+name: "Novaria Installer"
+version: "1.0.0"
+description: "Novaria OS Calamares branding - Minimal technical installer"
+author: "Novaria OS Team"
+license: "GPL-3.0-or-later"
+---

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Novaria Lock Screen
+Comment=Minimal technical lock screen for Novaria OS
+Type=Service
+X-KDE-ServiceTypes=Plasma/LockScreen
+X-KDE-PluginInfo-Author=Novaria OS Team
+X-KDE-PluginInfo-Email=team@novaria.example
+X-KDE-PluginInfo-Name=novaria-lock
+X-KDE-PluginInfo-Version=1.0.0
+X-KDE-PluginInfo-Website=https://novaria.example
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=6.0
+X-Plasma-MainScript=main.qml

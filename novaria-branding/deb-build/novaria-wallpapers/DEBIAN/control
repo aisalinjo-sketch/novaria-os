@@ -1,0 +1,11 @@
+Package: novaria-wallpapers
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: amd64
+Depends: 
+Maintainer: Novaria OS Team <team@novaria.example>
+Description: Novaria OS wallpapers
+ Novaria OS branding - minimal technical aesthetic for Debian-based distribution.
+ Debian refined for developers.
+Homepage: https://novaria.example

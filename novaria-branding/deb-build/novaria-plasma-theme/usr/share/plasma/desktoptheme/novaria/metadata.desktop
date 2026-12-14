@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Novaria
+Comment=Minimal technical theme for Novaria OS (Debian-based)
+Type=Service
+X-KDE-ServiceTypes=Plasma/Theme
+X-KDE-PluginInfo-Author=Novaria OS Team
+X-KDE-PluginInfo-Email=team@novaria.example
+X-KDE-PluginInfo-Name=novaria
+X-KDE-PluginInfo-Version=1.0.0
+X-KDE-PluginInfo-Website=https://novaria.example
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=6.0

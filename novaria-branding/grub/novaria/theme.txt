@@ -1,0 +1,143 @@
+# Novaria OS GRUB Theme
+# Minimal technical bootloader theme
+
+# ============================================================================
+# Global Settings
+# ============================================================================
+title-text: "Novaria OS Boot Menu"
+title-font: "JetBrains Mono Bold 24"
+title-color: "#E8E8E8"
+title-align: "center"
+title-position: "50%,5%"
+
+# Background
+desktop-image: "background.png"
+desktop-color: "#0A0A0A"
+
+# ============================================================================
+# Boot Menu
+# ============================================================================
+# Menu viewport
+viewport: "10%,15%,80%,70%"
+
+# Item styling
+item-font: "JetBrains Mono 16"
+item-color: "#888888"
+selected-item-font: "JetBrains Mono Bold 16"
+selected-item-color: "#00D4FF"
+selected-item-pixmap-style: "selection_*.png"
+
+# Item spacing
+item-height: 40
+item-spacing: 8
+item-padding: 16
+item-icon-space: 40
+
+# Selection box
+selection-box: "selection_box_*.png"
+
+# Scrollbar
+scrollbar: "scrollbar_*.png"
+scrollbar-thumb: "scrollbar_thumb_*.png"
+
+# ============================================================================
+# Progress Bar (for kernel loading)
+# ============================================================================
+progressbar: "progressbar_*.png"
+progressbar-frame: "progressbar_frame_*.png"
+progressbar-id: "__progress_bar__"
+progressbar-x: "10%"
+progressbar-y: "90%"
+progressbar-width: "80%"
+progressbar-height: 6
+progressbar-border: 1
+progressbar-border-color: "#1F1F1F"
+progressbar-bg-color: "#0D0D0D"
+progressbar-fg-color: "#00D4FF"
+progressbar-text-font: "JetBrains Mono 12"
+progressbar-text-color: "#888888"
+progressbar-text-align: "center"
+
+# ============================================================================
+# Countdown Timer
+# ============================================================================
+timeout-text: "Booting in %d seconds..."
+timeout-font: "JetBrains Mono 13"
+timeout-color: "#555555"
+timeout-position: "50%,88%"
+timeout-align: "center"
+
+# ============================================================================
+# Help Text
+# ============================================================================
+help-text: "Use ↑/↓ to select, Enter to boot, 'e' to edit, 'c' for command line"
+help-font: "JetBrains Mono 11"
+help-color: "#3A3A3A"
+help-position: "50%,95%"
+help-align: "center"
+
+# ============================================================================
+# Icons
+# ============================================================================
+# Default entry icon
+default-entry-icon: "icon_default.png"
+
+# OS-specific icons
+"Novaria OS".icon: "icon_novaria.png"
+"Debian".icon: "icon_debian.png"
+"Windows".icon: "icon_windows.png"
+"UEFI Firmware Settings".icon: "icon_uefi.png"
+"Memory Test".icon: "icon_memtest.png"
+
+# ============================================================================
+# Colors
+# ============================================================================
+# Terminal colors (for command line)
+terminal-font: "JetBrains Mono 14"
+terminal-color: "#E8E8E8"
+terminal-bg-color: "#0A0A0A"
+terminal-border-color: "#1F1F1F"
+
+# Editor colors
+editor-font: "JetBrains Mono 14"
+editor-color: "#E8E8E8"
+editor-bg-color: "#0D0D0D"
+editor-border-color: "#1F1F1F"
+editor-selected-color: "#0A0A0A"
+editor-selected-bg-color: "#00D4FF"
+
+# ============================================================================
+# Decorative Elements
+# ============================================================================
+# Corner brackets
++ label {
+    text: ""
+    font: "JetBrains Mono 10"
+    color: "#1A1A1A"
+    align: "left"
+    top: "3%"
+    left: "3%"
+    width: "20%"
+    height: "20%"
+}
+
+# Version label
++ label {
+    text: "Novaria OS 1.0  •  Based on Debian 13"
+    font: "JetBrains Mono 10"
+    color: "#3A3A3A"
+    align: "right"
+    top: "96%"
+    right: "3%"
+    width: "40%"
+    height: "3%"
+}
+
+# Accent line
++ hline {
+    top: "12%"
+    left: "30%"
+    width: "40%"
+    color: "#00D4FF"
+    thickness: 2
+}

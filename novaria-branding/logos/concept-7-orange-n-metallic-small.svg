@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Concept 7c: Orange N - Small Metallic (for GRUB icons, favicons, 32px+) -->
+
+  <defs>
+    <linearGradient id="metalBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCC60"/>
+      <stop offset="15%" stop-color="#FF8C00"/>
+      <stop offset="40%" stop-color="#CC6600"/>
+      <stop offset="60%" stop-color="#B35500"/>
+      <stop offset="85%" stop-color="#E67300"/>
+      <stop offset="100%" stop-color="#FFB340"/>
+    </linearGradient>
+
+    <linearGradient id="specularTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D0" stop-opacity="0.9"/>
+      <stop offset="18%" stop-color="#FF8C00" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="specularBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CC6600" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#994400" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#663300" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <linearGradient id="edgeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE0A0" stop-opacity="0"/>
+      <stop offset="6%" stop-color="#FFF5D0" stop-opacity="1"/>
+      <stop offset="94%" stop-color="#FFF5D0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFE0A0" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="dropShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Main N - compact -->
+    <path d="
+      M 10 6
+      L 10 58
+      L 20 58
+      L 20 34
+      L 44 58
+      L 54 58
+      L 54 6
+      L 44 6
+      L 44 30
+      L 20 6
+      Z
+    " fill="url(#metalBase)"/>
+
+    <!-- Top highlight -->
+    <path d="
+      M 10 6
+      L 10 14
+      L 20 14
+      L 20 34
+      L 44 58
+      L 54 58
+      L 54 50
+      L 44 30
+      L 20 6
+      Z
+    " fill="url(#specularTop)"/>
+
+    <!-- Left edge -->
+    <rect x="10" y="6" width="2.5" height="52" fill="#FFF5D0" opacity="0.5"/>
+
+    <!-- Right edge -->
+    <rect x="51.5" y="6" width="2.5" height="52" fill="#FFF5D0" opacity="0.5"/>
+
+    <!-- Bottom reflection -->
+    <path d="
+      M 10 46
+      L 10 58
+      L 20 58
+      L 20 34
+      L 44 58
+      L 54 58
+      L 54 46
+      L 44 30
+      Z
+    " fill="url(#specularBottom)"/>
+
+    <!-- Top edge -->
+    <line x1="10" y1="6" x2="54" y2="6" stroke="url(#edgeHighlight)" stroke-width="1" stroke-linecap="square"/>
+
+    <!-- Bottom edge -->
+    <line x1="10" y1="58" x2="54" y2="58" stroke="#663300" stroke-width="0.5" stroke-opacity="0.5" stroke-linecap="square"/>
+
+    <!-- Diagonals -->
+    <path d="M 20 34 L 44 58" stroke="#FFE0A0" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/>
+    <path d="M 44 6 L 20 30" stroke="#663300" stroke-width="0.5" stroke-opacity="0.3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Concept 6: Orange N - Minimal, technical, bold -->
+
+  <defs>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#E67300"/>
+    </linearGradient>
+    <linearGradient id="orangeGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E67300"/>
+      <stop offset="100%" stop-color="#CC6600"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orange N - Sharp, monospace-style, fills viewBox -->
+  <g transform="translate(16, 16)">
+    <!-- Left vertical stroke -->
+    <rect x="0" y="0" width="14" height="96" rx="2" fill="url(#orangeGrad)"/>
+
+    <!-- Diagonal stroke -->
+    <path d="M 14 96 L 82 0" stroke="url(#orangeGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- Right vertical stroke -->
+    <rect x="82" y="0" width="14" height="96" rx="2" fill="url(#orangeGradDark)"/>
+
+    <!-- Subtle highlight on left stroke -->
+    <rect x="1" y="1" width="2" height="94" rx="1" fill="#FFB340" opacity="0.3"/>
+  </g>
+</svg>
