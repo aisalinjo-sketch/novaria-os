@@ -1,0 +1,114 @@
+#!/bin/bash
+# Novaria OS branding hook - applies branding to the chroot
+
+set -e
+
+echo ">>> Applying Novaria OS branding..."
+
+# Copy branding assets
+cp -r /usr/share/novaria/* /usr/share/ 2>/dev/null || true
+
+# Set default wallpaper
+mkdir -p /usr/share/wallpapers/Novaria
+cp /usr/share/wallpapers/01-dark.svg /usr/share/wallpapers/Novaria/default.svg
+ln -sf /usr/share/wallpapers/Novaria/default.svg /usr/share/wallpapers/Novaria/default.png
+
+# Configure SDDM
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/novaria.conf << 'EOF'
+[Theme]
+Current=novaria
+
+[General]
+InputMethod=qtvirtualkeyboard
+NumLock=on
+EOF
+
+# Configure Plymouth
+plymouth-set-default-theme -R novaria 2>/dev/null || true
+
+# Configure GRUB
+if [ -f /etc/default/grub ]; then
+    sed -i 's/^GRUB_THEME=.*/GRUB_THEME="\/usr\/share\/grub\/themes\/novaria\/theme.txt"/' /etc/default/grub
+    sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=5/' /etc/default/grub
+    sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
+fi
+
+# Configure KDE Plasma default theme
+mkdir -p /etc/xdg
+cat > /etc/xdg/kdeglobals << 'EOF'
+[General]
+Name=Novaria
+Theme=novaria
+ColorScheme=Novaria
+Font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+windowTitleFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+taskbarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+EOF
+
+# Set default look and feel
+mkdir -p /usr/share/plasma/look-and-feel
+ln -sf /usr/share/plasma/look-and-feel/novaria-splash /usr/share/plasma/look-and-feel/org.kde.novaria.desktop
+
+# Configure Konsole profile
+mkdir -p /etc/skel/.local/share/konsole
+cat > /etc/skel/.local/share/konsole/Novaria.profile << 'EOF'
+[Appearance]
+ColorScheme=Novaria
+Font=JetBrains Mono,11,-1,5,50,0,0,0,0,0
+AntiAlias=true
+CursorShape=BlockCursor
+CursorBlinking=true
+
+[General]
+Name=Novaria
+Parent=FALLBACK/
+RemoteTabTitleFormat=%h : %u
+TabBarPosition=Top
+TabBarShowCloseButton=true
+TabBarShowActivityIndicator=true
+
+[Keyboard]
+KeyBindings=linux
+
+[Mouse]
+MouseWheelScrolling=true
+TripleClickSelectsLine=true
+
+[Scrolling]
+HistoryMode=10000
+ScrollBarPosition=Right
+ScrollBarHidden=false
+
+[TerminalFeatures]
+Bell=true
+BlinkingCursor=true
+CursorShape=BlockCursor
+EOF
+
+# Set default shell to zsh
+sed -i 's|/bin/bash|/bin/zsh|g' /etc/default/useradd
+
+# Configure default user groups
+sed -i 's/^USERS_GROUPS=.*/USERS_GROUPS="audio video network bluetooth plugdev netdev lpadmin scanner kvm libvirt docker sudo"/' /etc/adduser.conf
+
+# Enable services
+systemctl enable sddm 2>/dev/null || true
+systemctl enable NetworkManager 2>/dev/null || true
+systemctl enable bluetooth 2>/dev/null || true
+systemctl enable cups 2>/dev/null || true
+systemctl enable fstrim.timer 2>/dev/null || true
+systemctl enable fwupd 2>/dev/null || true
+systemctl enable thermald 2>/dev/null || true
+systemctl enable tlp 2>/dev/null || true
+
+# Disable unnecessary services
+systemctl disable ModemManager 2>/dev/null || true
+systemctl disable whoopsie 2>/dev/null || true
+systemctl disable apport 2>/dev/null || true
+
+echo ">>> Novaria OS branding applied successfully"

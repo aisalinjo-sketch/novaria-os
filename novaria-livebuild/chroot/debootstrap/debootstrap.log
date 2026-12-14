@@ -1,0 +1,13 @@
+2026-12-14 14:48:20 URL:http://deb.debian.org/debian/dists/trixie/InRelease [140420/140420] -> "/workspace/novaria-livebuild/chroot/var/lib/apt/lists/partial/deb.debian.org_debian_dists_trixie_InRelease" [1]
+04B54C3CDCA79751B16BC6B5225629DF75B188BD
+41587F7DB8C774BCCF131416762F67A0B2C39DE4
+B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8
+2026-12-14 14:48:21 URL:http://deb.debian.org/debian/dists/trixie/main/binary-amd64/by-hash/SHA256/be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412 [9679304/9679304] -> "/workspace/novaria-livebuild/chroot/var/lib/apt/lists/partial/deb.debian.org_debian_dists_trixie_main_binary-amd64_Packages.xz" [1]
+2026-12-14 14:48:21 URL:http://deb.debian.org/debian/dists/trixie/contrib/binary-amd64/by-hash/SHA256/cc6b395ef19c5383acbf6daa974e55b87a57284a5cde41d3fe843a40a0fbe10f [53856/53856] -> "/workspace/novaria-livebuild/chroot/var/lib/apt/lists/partial/deb.debian.org_debian_dists_trixie_contrib_binary-amd64_Packages.xz" [1]
+2026-12-14 14:48:21 URL:http://deb.debian.org/debian/dists/trixie/non-free-firmware/binary-amd64/by-hash/SHA256/a6805dc5ddda1c8038f410f59be9e3442810deb8f499d2a14c2df5cc50bba311 [6892/6892] -> "/workspace/novaria-livebuild/chroot/var/lib/apt/lists/partial/deb.debian.org_debian_dists_trixie_non-free-firmware_binary-amd64_Packages.xz" [1]
+2026-12-14 14:48:21 URL:http://deb.debian.org/debian/dists/trixie/non-free/binary-amd64/by-hash/SHA256/873a1152a9641bbbd32ae06d9bea40c0eb9486caeea340a786d4ab84cb6de6c5 [100252/100252] -> "/workspace/novaria-livebuild/chroot/var/lib/apt/lists/partial/deb.debian.org_debian_dists_trixie_non-free_binary-amd64_Packages.xz" [1]
+04B54C3CDCA79751B16BC6B5225629DF75B188BD
+41587F7DB8C774BCCF131416762F67A0B2C39DE4
+B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8
+tar: ./usr/share/man/man7/pam.7.gz: Cannot create symlink to 'PAM.7.gz': File exists
+tar: Exiting with failure status due to previous errors

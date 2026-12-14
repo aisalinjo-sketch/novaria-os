@@ -1,0 +1,416 @@
+#!/bin/bash
+# Novaria OS live user configuration
+
+set -e
+
+echo ">>> Configuring live user..."
+
+# Create live user
+useradd -m -s /bin/zsh -G sudo,audio,video,network,bluetooth,plugdev,netdev,lpadmin,scanner,kvm,libvirt,docker -p "" live 2>/dev/null || true
+
+# Set up live user skeleton
+mkdir -p /etc/skel/.config
+mkdir -p /etc/skel/.local/share
+mkdir -p /etc/skel/.cache
+mkdir -p /etc/skel/Desktop
+mkdir -p /etc/skel/Downloads
+mkdir -p /etc/skel/Documents
+mkdir -p /etc/skel/Pictures
+mkdir -p /etc/skel/Videos
+mkdir -p /etc/skel/Music
+mkdir -p /etc/skel/Projects
+
+# Copy branding to skel
+cp -r /usr/share/novaria/* /etc/skel/.local/share/ 2>/dev/null || true
+
+# Configure zsh with starship
+cat > /etc/skel/.zshrc << 'EOF'
+# Novaria OS zsh configuration
+
+# History
+HISTSIZE=100000
+SAVEHIST=100000
+HISTFILE=~/.zsh_history
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt SHARE_HISTORY
+setopt EXTENDED_HISTORY
+
+# Completion
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Prompt
+eval "$(starship init zsh)"
+
+# Aliases
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -l --icons --group-directories-first'
+alias la='eza -la --icons --group-directories-first'
+alias lt='eza --tree --icons --group-directories-first'
+alias cat='bat --style=plain'
+alias grep='grep --color=auto'
+alias df='duf'
+alias du='dust'
+alias top='btop'
+alias ps='procs'
+alias find='fd'
+alias diff='delta'
+
+# Git
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+
+# Docker
+alias d='docker'
+alias dc='docker-compose'
+alias dps='docker ps'
+alias di='docker images'
+
+# Kubernetes
+alias k='kubectl'
+alias kg='kubectl get'
+alias kd='kubectl describe'
+alias kl='kubectl logs'
+
+# System
+alias update='sudo apt update && sudo apt upgrade -y'
+alias install='sudo apt install -y'
+alias remove='sudo apt remove -y'
+alias search='apt search'
+alias clean='sudo apt autoremove -y && sudo apt autoclean -y'
+
+# Directories
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+alias -- -='cd -'
+
+# Editor
+export EDITOR=nvim
+export VISUAL=nvim
+export PAGER=bat
+
+# Path
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="/usr/local/go/bin:$PATH"
+
+# Language
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+
+# Load local config
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+EOF
+
+# Starship config
+mkdir -p /etc/skel/.config
+cat > /etc/skel/.config/starship.toml << 'EOF'
+# Novaria OS Starship prompt
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$docker_context\
+$kubernetes\
+$package\
+$nodejs\
+$rust\
+$go\
+$python\
+$cmd_duration\
+$line_break\
+$character\
+"""
+
+[username]
+style_user = "bold orange"
+style_root = "bold red"
+format = "[$user]($style) "
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "@[$hostname](bold yellow) "
+trim_at = ".local"
+
+[directory]
+style = "bold cyan"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = "⌥ "
+style = "bold magenta"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold red"
+conflicted = "="
+ahead = "↑"
+behind = "↓"
+diverged = "↕"
+untracked = "?"
+stashed = "$"
+modified = "!"
+deleted = "✘"
+
+[docker_context]
+symbol = "🐳 "
+style = "blue"
+
+[kubernetes]
+symbol = "☸ "
+style = "cyan"
+
+[package]
+symbol = "📦 "
+style = "green"
+
+[nodejs]
+symbol = "⬢ "
+style = "green"
+
+[rust]
+symbol = "🦀 "
+style = "red"
+
+[go]
+symbol = "🐹 "
+style = "cyan"
+
+[python]
+symbol = "🐍 "
+style = "yellow"
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration](bold yellow) "
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = "[❯](bold orange)"
+error_symbol = "[❯](bold red)"
+vicmd_symbol = "[❮](bold yellow)"
+EOF
+
+# Git config
+cat > /etc/skel/.gitconfig << 'EOF'
+[user]
+    name = Novaria User
+    email = user@novaria.example
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = nvim
+    pager = bat
+    autocrlf = input
+    excludesfile = ~/.gitignore_global
+
+[alias]
+    st = status
+    co = checkout
+    br = branch
+    cm = commit
+    ps = push
+    pl = pull
+    lg = log --oneline --graph --decorate --all
+    lp = log --pretty=format:"%C(yellow)%h %C(cyan)%ad %C(green)%an%C(reset) %s" --date=short
+
+[pull]
+    rebase = true
+
+[push]
+    default = current
+    autoSetupRemote = true
+
+[merge]
+    tool = nvimdiff
+
+[diff]
+    tool = nvimdiff
+    colorMoved = default
+EOF
+
+# Git ignore global
+cat > /etc/skel/.gitignore_global << 'EOF'
+# OS
+.DS_Store
+Thumbs.db
+*~
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Language
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.env
+.venv
+venv/
+ENV/
+node_modules/
+target/
+build/
+dist/
+*.egg-info/
+.cargo/
+Cargo.lock
+
+# IDE
+*.iml
+*.iws
+*.ipr
+.out/
+
+# Logs
+*.log
+logs/
+
+# OS
+*.orig
+*.rej
+*.bak
+*.tmp
+*.temp
+EOF
+
+# Configure konsole
+mkdir -p /etc/skel/.local/share/konsole
+cp /etc/skel/.local/share/konsole/Novaria.profile /etc/skel/.local/share/konsole/Novaria.profile 2>/dev/null || true
+
+# Configure kate
+mkdir -p /etc/skel/.config
+cat > /etc/skel/.config/katerc << 'EOF'
+[General]
+ColorScheme=Novaria
+Font=JetBrains Mono,11,-1,5,50,0,0,0,0,0
+Schema=Novaria
+ShowLineNumbers=true
+HighlightCurrentLine=true
+AutoIndent=true
+AutoIndentMode=2
+TabWidth=4
+UseTabs=false
+ReplaceTabsOnSave=true
+WordWrap=false
+ShowWhitespace=true
+ShowTabs=true
+ShowIndentationGuides=true
+BracketMatching=true
+AutoBrackets=true
+CloseBrackets=true
+AutoComplete=true
+AutoCompleteThreshold=1
+AutoCompleteFromAllDocuments=true
+ViInputMode=false
+EOF
+
+# Configure dolphin
+cat > /etc/skel/.config/dolphinrc << 'EOF'
+[General]
+DefaultViewMode=DetailsView
+ShowHiddenFiles=false
+ShowFullPath=true
+ShowToolTips=true
+ShowFileSize=true
+ShowFileType=true
+ShowPreview=true
+PreviewMaximumSize=10485760
+SortColumn=Name
+SortOrder=Ascending
+SortFoldersFirst=true
+ViewMode=DetailsView
+ZoomLevel=100
+EOF
+
+# Configure system settings
+cat > /etc/skel/.config/kdeglobals << 'EOF'
+[General]
+Name=Novaria
+Theme=novaria
+ColorScheme=Novaria
+Font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+windowTitleFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+taskbarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+EOF
+
+# Configure KWin
+cat > /etc/skel/.config/kwinrc << 'EOF'
+[Compositing]
+Enabled=true
+Backend=OpenGL
+GraphicsApi=OpenGLRasterization
+OpenGLIsUnsafe=false
+WindowsBlockCompositing=true
+UnredirectFullscreen=true
+AllowTearing=false
+
+[DesktopGrid]
+GridWidth=4
+GridHeight=1
+
+[Effect-DesktopGrid]
+BorderColor=0,0,0,255
+GridColor=255,136,0,255
+
+[Effect-Overview]
+BorderColor=0,0,0,255
+GridColor=255,136,0,255
+
+[Effect-PresentWindows]
+BorderColor=0,0,0,255
+GridColor=255,136,0,255
+
+[Effect-Slide]
+Direction=Vertical
+Speed=10
+
+[Effect-SlideBack]
+Direction=Vertical
+Speed=10
+
+[Effect-Zoom]
+ZoomFactor=1.5
+
+[Plugins]
+kwin4_effect_blurEnabled=true
+kwin4_effect_contrastEnabled=false
+kwin4_effect_desktopgridEnabled=true
+kwin4_effect_overviewEnabled=true
+kwin4_effect_presentwindowsEnabled=true
+kwin4_effect_slideEnabled=true
+kwin4_effect_zoomEnabled=true
+EOF
+
+# Set permissions
+chown -R live:live /etc/skel 2>/dev/null || true
+
+echo ">>> Live user configured"

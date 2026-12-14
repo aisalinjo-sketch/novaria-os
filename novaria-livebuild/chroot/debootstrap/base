@@ -1,0 +1,1 @@
+adduser apt-transport-https ca-certificates dirmngr gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm libassuan9 libffi8 libgcrypt20 libgnutls30t64 libgpg-error0 libidn2-0 libksba8 libldap2 libncursesw6 libnpth0t64 libp11-kit0 libreadline8t64 libsasl2-2 libsasl2-modules-db libtasn1-6 libunistring5 openssl pinentry-curses readline-common 

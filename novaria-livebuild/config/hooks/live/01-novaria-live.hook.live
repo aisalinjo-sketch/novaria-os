@@ -1,0 +1,116 @@
+#!/bin/bash
+# Novaria OS live ISO configuration
+
+set -e
+
+echo ">>> Configuring live ISO..."
+
+# Copy branding to live system
+mkdir -p /usr/share/novaria
+cp -r /usr/share/novaria/* /usr/share/ 2>/dev/null || true
+
+# Configure isolinux (BIOS boot)
+mkdir -p /boot/grub
+cat > /boot/grub/grub.cfg << 'EOF'
+# Novaria OS GRUB configuration for live ISO
+
+set timeout=10
+set default=0
+
+# Theme
+insmod gfxterm
+insmod png
+insmod jpeg
+insmod tga
+loadfont /boot/grub/fonts/unicode.pf2
+set gfxmode=auto
+set gfxpayload=keep
+terminal_output gfxterm
+
+# Theme
+theme /usr/share/grub/themes/novaria/theme.txt
+
+# Background
+background_image /usr/share/grub/themes/novaria/background.png
+
+menuentry "Novaria OS (Live)" --class novaria --class gnu-linux --class gnu --class os {
+    linux   /live/vmlinuz boot=live components quiet splash novaria.noplymouth=0
+    initrd  /live/initrd.img
+}
+
+menuentry "Novaria OS (Live - Safe Mode)" --class novaria --class gnu-linux --class gnu --class os {
+    linux   /live/vmlinuz boot=live components memtest noapic noapm nodma nomce nolapic nomodeset nosmp nosplash vga=normal
+    initrd  /live/initrd.img
+}
+
+menuentry "Novaria OS (Install)" --class novaria --class gnu-linux --class gnu --class os {
+    linux   /live/vmlinuz boot=live components quiet splash novaria.noplymouth=0 installer=calamares
+    initrd  /live/initrd.img
+}
+
+submenu "Advanced options" {
+    menuentry "Novaria OS (Live - Text Mode)" --class novaria --class gnu-linux --class gnu --class os {
+        linux   /live/vmlinuz boot=live components text
+        initrd  /live/initrd.img
+    }
+
+    menuentry "Novaria OS (Live - Debug)" --class novaria --class gnu-linux --class gnu --class os {
+        linux   /live/vmlinuz boot=live components debug
+        initrd  /live/initrd.img
+    }
+
+    menuentry "Memory Test (memtest86+)" --class memtest86 --class gnu-linux --class gnu --class os {
+        linux16 /live/memtest
+    }
+}
+
+menuentry "UEFI Firmware Settings" --class uefi --class gnu-linux --class gnu --class os {
+    fwsetup
+}
+EOF
+
+# Copy GRUB theme
+mkdir -p /usr/share/grub/themes/novaria
+cp -r /usr/share/grub/themes/novaria/* /usr/share/grub/themes/novaria/ 2>/dev/null || true
+
+# Configure Plymouth for live boot
+plymouth-set-default-theme -R novaria 2>/dev/null || true
+
+# Create live user autologin for SDDM
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/autologin.conf << 'EOF'
+[Autologin]
+User=live
+Session=plasma.desktop
+Relogin=false
+EOF
+
+# Configure live boot parameters
+cat > /etc/live/config.conf << 'EOF'
+LIVE_USERNAME="live"
+LIVE_USER_FULLNAME="Novaria Live User"
+LIVE_USER_DEFAULT_GROUPS="audio video network bluetooth plugdev netdev lpadmin scanner kvm libvirt docker sudo"
+LIVE_USER_SHELL="/bin/zsh"
+LIVE_CONFIG_NOCONFIGS="xserver-xorg"
+LIVE_CONFIG_NOCOMPONENTS="xserver-xorg"
+EOF
+
+# Configure NetworkManager for live
+mkdir -p /etc/NetworkManager/conf.d
+cat > /etc/NetworkManager/conf.d/20-live.conf << 'EOF'
+[main]
+dhcp=internal
+dns=systemd-resolved
+
+[device]
+wifi.scan-rand-mac-address=no
+
+[connection]
+wifi.cloned-mac-address=preserve
+ethernet.cloned-mac-address=preserve
+EOF
+
+# Disable snap in live
+rm -f /etc/apt/preferences.d/nosnap.pref 2>/dev/null || true
+
+echo ">>> Live ISO configured"

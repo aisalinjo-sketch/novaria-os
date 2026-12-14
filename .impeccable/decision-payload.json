@@ -1,0 +1,145 @@
+{
+  "title": "Choose the visual world for hare's portfolio",
+  "question": "The roll assigned a living technical dashboard. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Observability Dashboard",
+      "kicker": "THE ROLL",
+      "lineage": "DevOps dashboards, Grafana, Datadog, terminal UI",
+      "thesis": "A living technical dashboard where projects are observable systems — real-time streams, sparklines, heatmaps, and log tails that reveal depth on approach.",
+      "palette": ["#0d1117", "#3fb950", "#d29922", "#58a6ff", "#21262d"],
+      "materials": ["Code-editor dark mode", "Syntax-token coloring", "Sparklines", "Micro-heatmaps", "Log-stream textures"],
+      "viewport": "Full-viewport systems view: left column = navigable project tree with status badges; right column = selected project telemetry (commit sparkline, language donut, dependency graph, activity log tail).",
+      "risk": "Can feel like a monitoring tool rather than a portfolio. Must ensure the work leads, dashboard recedes. Mobile density risk.",
+      "raised": [
+        { "from": "cyworld-minihompy-room", "raise": "Projects as furnishable items in your technical workspace, not database entries" },
+        { "from": "design-canon-riley-moire-gallery", "raise": "Optical depth — reveals more detail on closer inspection (hover, focus, zoom)" },
+        { "from": "clay-ceramics-fracture-raku-smoke-flash", "raise": "Show the firing (commit logs, failed builds, iteration) as readable texture" }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "pick",
+      "kind": "pick",
+      "label": "Printed Circuit Board",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "PCB design, datasheets, hardware schematics, FR4 aesthetics",
+      "thesis": "A printed circuit board where traces are projects, components are skills, and the silkscreen is the narrative — the portfolio is a readable schematic of hare's practice.",
+      "palette": ["#004d40", "#b87333", "#e8e8e8", "#1b5e20", "#ffd700", "#ff1744"],
+      "materials": ["Copper pour zones", "Via stitching", "Trace routing", "Component footprints", "Silkscreen legend", "Fiducial marks"],
+      "viewport": "Full-board isometric/top-down render. Traces pulse with signal propagation for active projects. Hover trace → highlights path, shows tooltip. Click component → opens datasheet modal.",
+      "risk": "PCB metaphor can read as 'hardware only' — must signal software/AI work equally. Isometric render weight. Mobile pan/zoom on dense board.",
+      "comp": ".impeccable/mocks/decision/pick.png"
+    },
+    {
+      "id": "challenger-1",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-drum-machine-step-row",
+      "label": "16-Step Sequencer",
+      "verdict": "competitive",
+      "lineage": "Hardware sequencers, drum machines, Eurorack, Teenage Engineering",
+      "thesis": "A 16-step sequencer where each step is a project, pattern banks are skill domains, and the chase light is the visitor's attention — the portfolio is an instrument you play.",
+      "palette": ["#1a1a1a", "#ff4444", "#ff8800", "#ffdd00", "#ffffff", "#00ffff"],
+      "materials": ["Tactile step keys", "LED rings", "Segmented tempo display", "Pattern bank selectors", "Swing knob"],
+      "viewport": "Single 16-step row across viewport. Steps show project initials; active steps glow. Chase light sweeps at 60 BPM. Pattern bank tabs: Systems, AI, Tools, Writing.",
+      "case": "Beats assigned on product clarity: sequencer makes 'practice as rhythm' tangible. Holds audience ID: sequencer literacy high in tech.",
+      "risk": "Reads retro-novelty when the grid is not strict. Musical metaphor may not land for non-synth audience.",
+      "comp": ".impeccable/mocks/decision/challenger-1.png"
+    },
+    {
+      "id": "challenger-2",
+      "kind": "challenger",
+      "catalogId": "magnetism-electricity-plasma-hand-bent-neon-circuit",
+      "label": "Neon Circuit",
+      "verdict": "competitive",
+      "lineage": "Neon fabrication, plasma physics, glass bending, gas-discharge tubes",
+      "thesis": "A hand-bent neon circuit where the glass tube is one continuous trace connecting all projects — the portfolio is a single gas-discharge loop ionized by attention.",
+      "palette": ["#050505", "#0066ff", "#ff3300"],
+      "materials": ["Glass bending radius", "Electrode placement", "Gas spectra", "Transformer load", "Vacuum pumping"],
+      "viewport": "Continuous neon script spelling 'hare' in hand-bent cursive. Tube is navigation — each letterform segment a project cluster. Plasma flows; brightens where active.",
+      "case": "Beats assigned on product clarity: continuous circuit IS 'work first, connected practice' made physical. Holds audience ID: PCB/circuit literacy is your chosen metaphor.",
+      "risk": "Dark-room dependency for neon glow. Single-stroke navigation constrains IA. Fabrication metaphor may feel abstract.",
+      "comp": ".impeccable/mocks/decision/challenger-2.png"
+    },
+    {
+      "id": "challenger-3",
+      "kind": "challenger",
+      "catalogId": "cyworld-minihompy-room",
+      "label": "Minihompy Room",
+      "verdict": "declined",
+      "lineage": "Cyworld minihompy, isometric rooms, virtual furnishings",
+      "thesis": "A decoratable isometric room where each furnishing is a project — the portfolio is a personal space you furnish with your work.",
+      "palette": ["#ffe4ec", "#ffd6e8", "#fff0f5"],
+      "materials": ["Isometric room", "Sticker-like furnishings", "Visitor ledger", "Mood markers"],
+      "viewport": "Isometric room with minimal furnishings. Empty shelves await projects.",
+      "case": "Personal expression through decoration. Low product clarity for technical practitioner portfolio.",
+      "kept": "Projects as furnishable items in a personal technical workspace.",
+      "comp": null
+    },
+    {
+      "id": "challenger-4",
+      "kind": "challenger",
+      "catalogId": "massin-stage-page",
+      "label": "Massin Stage Page",
+      "verdict": "declined",
+      "lineage": "Massimo Massin, theatrical typesetting, performance scripts",
+      "thesis": "Theatrical typesetting where each project is a voice in dialogue — the portfolio is a staged reading of hare's work.",
+      "palette": ["#000000", "#ffffff", "#ff0000"],
+      "materials": ["One face per voice", "Size as volume", "Colliding lines", "Stamp textures"],
+      "viewport": "Two voices argue across the gutter in colliding sizes; words dissolve into margins.",
+      "case": "Performance metaphor. Low audience ID and product clarity for tech portfolio.",
+      "kept": "Theatrical timing for project reveal — emphasis through scale, not just color.",
+      "comp": null
+    },
+    {
+      "id": "challenger-5",
+      "kind": "challenger",
+      "catalogId": "design-canon-riley-moire-gallery",
+      "label": "Riley Moiré Gallery",
+      "verdict": "declined",
+      "lineage": "Bridget Riley, op art, moiré patterns, perceptual painting",
+      "thesis": "An op-art gallery where moiré patterns reveal depth on approach — the portfolio rewards deliberate inspection.",
+      "palette": ["#000000", "#ffffff"],
+      "materials": ["SVG patterns modulated by scroll", "IntersectionObserver-driven shimmer", "Flat matte only"],
+      "viewport": "Black-and-white wave canvases that flex as viewing distance changes.",
+      "case": "Perceptual depth. Low product clarity, moderate audience ID.",
+      "kept": "Optical depth — dashboard reveals more on closer inspection (hover, focus, zoom).",
+      "comp": null
+    },
+    {
+      "id": "challenger-6",
+      "kind": "challenger",
+      "catalogId": "clay-ceramics-fracture-raku-smoke-flash",
+      "label": "Raku Firing",
+      "verdict": "declined",
+      "lineage": "Raku ceramics, thermal shock, carbon reduction, kiln firing",
+      "thesis": "Raku firing where thermal shock creates unrehearsed surfaces — the portfolio shows the firing, not just the vessel.",
+      "palette": ["#1a1a1a", "#e8e8e8", "#ff4400"],
+      "materials": ["Probabilistic surface process", "Kiln log labels", "Asymmetry as law"],
+      "viewport": "Orange bowl lifted into leaves; smoke folds over it; glaze shines silver against soot.",
+      "case": "Authentic process. Low audience ID and product clarity.",
+      "kept": "Show the firing (commit logs, failed builds, iteration) as readable texture, not just the finished vessel.",
+      "comp": null
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canonCard": {
+    "kind": "canon",
+    "label": "The Category Standard",
+    "thesis": "What this category ships, executed impeccably: hero, project grid, about, contact.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["Clean grid", "Product photography", "System font stack"],
+    "viewport": "Centered 'hare' wordmark, tagline, CTA, three-column card grid below fold.",
+    "risk": "Indistinguishable from the competition by design. The work does not lead.",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}
