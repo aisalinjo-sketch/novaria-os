@@ -35,9 +35,15 @@ apt-get purge -y live-build live-boot live-config 2>/dev/null || true
 apt-get autoremove -y 2>/dev/null || true
 rm -rf /var/cache/live /var/lib/live /usr/share/live/build 2>/dev/null || true
 
-# Install debian-archive-keyring and add Debian repository
+# Add Debian GPG keys manually
+echo "🔑 Adding Debian GPG keys..."
 apt-get update
 apt-get install -y debian-archive-keyring
+# Also add keys from Debian keyring directly
+gpg --keyserver keyserver.ubuntu.com --recv-keys 6ED0E7B82643E131 78DBA3BC47EF2265 762F67A0B2C39DE4 2>/dev/null || true
+gpg --export 6ED0E7B82643E131 78DBA3BC47EF2265 762F67A0B2C39DE4 2>/dev/null | tee /etc/apt/trusted.gpg.d/debian-archive.gpg >/dev/null || true
+
+# Install debian-archive-keyring and add Debian repository
 echo "deb http://deb.debian.org/debian trixie main" > /etc/apt/sources.list.d/debian-live-build.list
 apt-get update
 apt-get install -y -t trixie live-build live-boot live-config
