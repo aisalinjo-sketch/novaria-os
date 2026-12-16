@@ -85,6 +85,18 @@ deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
 EOF
 
+# Add hook to remove backports from sources.list in chroot
+echo "🔧 Adding hook to fix sources.list in chroot..."
+mkdir -p "${BUILD_DIR}/config/hooks"
+cat > "${BUILD_DIR}/config/hooks/fix-sources.hook.chroot" << 'EOF'
+#!/bin/bash
+# Remove backports from sources.list
+sed -i '/backports/d' /etc/apt/sources.list
+sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
+apt-get update
+EOF
+chmod +x "${BUILD_DIR}/config/hooks/fix-sources.hook.chroot"
+
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"
