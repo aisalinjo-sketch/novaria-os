@@ -27,6 +27,4 @@ lb config noauto \
     --mode debian \
     --system live \
     --security false \
-    --updates false \
-    --backports false \
     "${@}"
