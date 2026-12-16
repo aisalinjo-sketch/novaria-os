@@ -31,6 +31,12 @@ jobs:
           chmod +x packaging/create-debs.sh
           ./packaging/create-debs.sh
 
+      - name: Clean live-build cache
+        working-directory: ./novaria-livebuild
+        run: |
+          sudo lb clean --purge || true
+          rm -rf cache chroot binary .build 2>/dev/null || true
+
       - name: Build ISO
         working-directory: ./novaria-livebuild
         run: |
