@@ -50,6 +50,10 @@ fi
 # Create output directory
 mkdir -p "${OUTPUT_DIR}"
 
+# Remove system live-build cache completely (runner image has Ubuntu bootstrap cache)
+echo "🧹 Removing system live-build cache..."
+sudo rm -rf /var/cache/live 2>/dev/null || true
+
 # Set live-build cache to local empty directory to avoid runner image cache
 export LB_CACHE="${BUILD_DIR}/.lb-cache"
 export LB_BOOTSTRAP_CACHE="${BUILD_DIR}/.lb-bootstrap-cache"
