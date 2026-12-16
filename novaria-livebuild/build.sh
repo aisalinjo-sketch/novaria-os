@@ -78,6 +78,13 @@ cat > "${BUILD_DIR}/config/package-lists/novaria.list.chroot" << 'EOF'
 gpg
 EOF
 
+# Override sources.list after lb config to remove backports
+echo "🔧 Overriding main sources.list..."
+cat > "${BUILD_DIR}/config/archives/live.list" << 'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+EOF
+
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"
