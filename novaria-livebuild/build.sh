@@ -98,6 +98,7 @@ chmod +x "${BUILD_DIR}/config/hooks/fix-sources.hook.chroot_preinst"
 
 # Allow unsigned local packages
 echo "🔧 Allowing unsigned local packages..."
+mkdir -p "${BUILD_DIR}/config/apt"
 cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
 EOF
