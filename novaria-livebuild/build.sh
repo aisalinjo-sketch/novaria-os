@@ -50,6 +50,10 @@ fi
 # Create output directory
 mkdir -p "${OUTPUT_DIR}"
 
+# Remove live-build system cache (may contain stale Ubuntu bootstrap from runner image)
+echo "🧹 Removing live-build system cache..."
+sudo rm -rf /var/cache/live 2>/dev/null || true
+
 # Clean previous build
 echo "🧹 Cleaning previous build..."
 cd "${BUILD_DIR}"
