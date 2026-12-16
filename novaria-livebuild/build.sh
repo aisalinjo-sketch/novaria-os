@@ -52,13 +52,11 @@ mkdir -p "${OUTPUT_DIR}"
 
 # Set live-build cache to local empty directory to avoid runner image cache
 export LB_CACHE="${BUILD_DIR}/.lb-cache"
-rm -rf "${LB_CACHE}" 2>/dev/null || true
-mkdir -p "${LB_CACHE}"
-
-# Also set bootstrap cache location
-export LB_BOOTSTRAP_CACHE="${LB_CACHE}/bootstrap"
-rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
-mkdir -p "${LB_BOOTSTRAP_CACHE}"
+export LB_BOOTSTRAP_CACHE="${BUILD_DIR}/.lb-bootstrap-cache"
+export LB_CACHE_PACKAGES="${BUILD_DIR}/.lb-package-cache"
+export LB_CACHE_STAGES="${BUILD_DIR}/.lb-stage-cache"
+rm -rf "${LB_CACHE}" "${LB_BOOTSTRAP_CACHE}" "${LB_CACHE_PACKAGES}" "${LB_CACHE_STAGES}" 2>/dev/null || true
+mkdir -p "${LB_CACHE}" "${LB_BOOTSTRAP_CACHE}" "${LB_CACHE_PACKAGES}" "${LB_CACHE_STAGES}"
 
 # Clean previous build
 echo "🧹 Cleaning previous build..."

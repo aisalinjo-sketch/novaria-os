@@ -28,4 +28,6 @@ lb config noauto \
     --system live \
     --security false \
     --cache "${LB_CACHE:-/var/cache/live/build}" \
+    --cache-packages "${LB_CACHE_PACKAGES:-/var/cache/live/build/packages}" \
+    --cache-stages "${LB_CACHE_STAGES:-/var/cache/live/build/stages}" \
     "${@}"
