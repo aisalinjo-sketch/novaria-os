@@ -119,10 +119,6 @@ cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
 EOF
 
-# Remove live-build system cache (may contain stale Ubuntu bootstrap) right before build
-echo "🧹 Removing live-build system cache..."
-sudo rm -rf /var/cache/live/build 2>/dev/null || true
-
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"

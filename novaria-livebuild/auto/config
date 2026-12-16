@@ -27,4 +27,5 @@ lb config noauto \
     --mode debian \
     --system live \
     --security false \
+    --bootstrap-cache false \
     "${@}"
