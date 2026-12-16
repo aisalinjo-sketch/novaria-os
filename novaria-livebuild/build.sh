@@ -144,15 +144,19 @@ sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
 lb_bootstrap_cache clean 2>/dev/null || true
 
-# Aggressively remove ALL possible bootstrap cache locations
-echo "🧹 Removing all possible bootstrap cache locations..."
-sudo find / -name "*bootstrap*" -path "*/live/*" -type d 2>/dev/null | while read dir; do
-    echo "  Removing: $dir"
-    sudo rm -rf "$dir" 2>/dev/null || true
-done
-sudo rm -rf /var/cache/live/build/bootstrap 2>/dev/null || true
-sudo rm -rf /usr/share/live/build/bootstrap 2>/dev/null || true
-sudo rm -rf /usr/lib/live/build/bootstrap 2>/dev/null || true
+# Override lb_bootstrap_cache to skip restore
+echo "🔧 Overriding lb_bootstrap_cache to skip restore..."
+cat > /usr/local/bin/lb_bootstrap_cache << 'WRAPPER_EOF'
+#!/bin/bash
+# Wrapper to skip bootstrap cache restore
+if [[ "$1" == "restore" ]]; then
+    echo "Skipping bootstrap cache restore..."
+    exit 0
+fi
+# Call the real lb_bootstrap_cache for other subcommands
+exec /usr/lib/live/build/bootstrap_cache "$@"
+WRAPPER_EOF
+chmod +x /usr/local/bin/lb_bootstrap_cache
 
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
