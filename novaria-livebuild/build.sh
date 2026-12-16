@@ -144,25 +144,15 @@ sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
 lb_bootstrap_cache clean 2>/dev/null || true
 
-# Create wrapper for debootstrap to fix sources.list first
-echo "🔧 Creating debootstrap wrapper..."
-cat > /usr/local/bin/debootstrap << 'WRAPPER_EOF'
-#!/bin/bash
-# Wrapper to fix sources.list before debootstrap runs
-# Check if we're in a chroot directory with a bad sources.list
-if [[ -f /etc/apt/sources.list ]]; then
-    if grep -q "archive.ubuntu.com" /etc/apt/sources.list 2>/dev/null; then
-        echo "Fixing sources.list before debootstrap..."
-        cat > /etc/apt/sources.list << 'SOURCES_EOF'
-deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
-SOURCES_EOF
-    fi
-fi
-# Call the real debootstrap
-exec /usr/sbin/debootstrap "$@"
-WRAPPER_EOF
-chmod +x /usr/local/bin/debootstrap
+# Aggressively remove ALL possible bootstrap cache locations
+echo "🧹 Removing all possible bootstrap cache locations..."
+sudo find / -name "*bootstrap*" -path "*/live/*" -type d 2>/dev/null | while read dir; do
+    echo "  Removing: $dir"
+    sudo rm -rf "$dir" 2>/dev/null || true
+done
+sudo rm -rf /var/cache/live/build/bootstrap 2>/dev/null || true
+sudo rm -rf /usr/share/live/build/bootstrap 2>/dev/null || true
+sudo rm -rf /usr/lib/live/build/bootstrap 2>/dev/null || true
 
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
