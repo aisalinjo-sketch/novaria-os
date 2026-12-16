@@ -85,19 +85,25 @@ deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
 EOF
 
-# Add hook to remove backports from sources.list BEFORE chroot_archives phase
-echo "🔧 Adding hook to fix sources.list early in chroot..."
+# Add hook to remove backports from sources.list AFTER chroot_archives phase (before apt update)
+echo "🔧 Adding hook to fix sources.list in chroot_archives phase..."
 mkdir -p "${BUILD_DIR}/config/hooks"
-cat > "${BUILD_DIR}/config/hooks/fix-sources.hook.chroot_preinst" << 'EOF'
+cat > "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives" << 'EOF'
 #!/bin/bash
-# Remove backports from sources.list before apt update
+# Remove backports from sources.list after it's generated
 sed -i '/backports/d' /etc/apt/sources.list
 sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
 EOF
-chmod +x "${BUILD_DIR}/config/hooks/fix-sources.hook.chroot_preinst"
+chmod +x "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives"
 
-# Allow unsigned local packages
-echo "🔧 Allowing unsigned local packages..."
+# Allow unsigned local packages - add trusted=yes to sources.list entry
+echo "🔧 Configuring trusted local packages..."
+mkdir -p "${BUILD_DIR}/config/archives"
+cat > "${BUILD_DIR}/config/archives/live-local.list.chroot" << 'EOF'
+deb [trusted=yes] file:/root/packages ./
+EOF
+
+# Also add apt config for unauthenticated
 mkdir -p "${BUILD_DIR}/config/apt"
 cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
