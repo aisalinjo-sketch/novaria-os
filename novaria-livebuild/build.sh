@@ -55,6 +55,11 @@ export LB_CACHE="${BUILD_DIR}/.lb-cache"
 rm -rf "${LB_CACHE}" 2>/dev/null || true
 mkdir -p "${LB_CACHE}"
 
+# Also set bootstrap cache location
+export LB_BOOTSTRAP_CACHE="${LB_CACHE}/bootstrap"
+rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
+mkdir -p "${LB_BOOTSTRAP_CACHE}"
+
 # Clean previous build
 echo "🧹 Cleaning previous build..."
 cd "${BUILD_DIR}"
