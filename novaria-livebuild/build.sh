@@ -144,17 +144,24 @@ sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
 lb_bootstrap_cache clean 2>/dev/null || true
 
-# Start background process to fix chroot sources.list as soon as it appears
-echo "🔧 Starting chroot sources.list fixer..."
+# Start aggressive background process to continuously fix chroot sources.list
+echo "🔧 Starting aggressive chroot sources.list fixer..."
 (
-    while [[ ! -f "${BUILD_DIR}/chroot/etc/apt/sources.list" ]]; do
-        sleep 0.5
-    done
-    echo "Fixing sources.list in chroot..."
-    cat > "${BUILD_DIR}/chroot/etc/apt/sources.list" << 'EOF'
+    while true; do
+        # Fix sources.list in all possible chroot locations
+        for chroot_dir in "${BUILD_DIR}/chroot" "/var/lib/live/build/chroot" "/tmp/live-chroot"*; do
+            if [[ -f "${chroot_dir}/etc/apt/sources.list" ]]; then
+                if grep -q "archive.ubuntu.com" "${chroot_dir}/etc/apt/sources.list" 2>/dev/null; then
+                    echo "Fixing sources.list in ${chroot_dir}..."
+                    cat > "${chroot_dir}/etc/apt/sources.list" << 'EOF'
 deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
 EOF
+                fi
+            fi
+        done
+        sleep 0.1
+    done
 ) &
 FIXER_PID=$!
 
