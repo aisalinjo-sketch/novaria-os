@@ -26,4 +26,7 @@ lb config noauto \
     --memtest memtest86+ \
     --mode debian \
     --system live \
+    --security false \
+    --updates false \
+    --backports false \
     "${@}"
