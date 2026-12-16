@@ -55,8 +55,6 @@ echo "🧹 Cleaning previous build..."
 cd "${BUILD_DIR}"
 lb clean --purge 2>/dev/null || true
 rm -rf cache chroot binary .build 2>/dev/null || true
-# Remove live-build system cache (may contain stale Ubuntu bootstrap)
-sudo rm -rf /var/cache/live/build 2>/dev/null || true
 
 # Configure
 echo "⚙️  Configuring live-build..."
@@ -120,6 +118,10 @@ mkdir -p "${BUILD_DIR}/config/apt"
 cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
 EOF
+
+# Remove live-build system cache (may contain stale Ubuntu bootstrap) right before build
+echo "🧹 Removing live-build system cache..."
+sudo rm -rf /var/cache/live/build 2>/dev/null || true
 
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
