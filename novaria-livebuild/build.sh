@@ -59,6 +59,13 @@ lb clean --all 2>/dev/null || true
 echo "⚙️  Configuring live-build..."
 lb config
 
+# Fix sources.list to exclude backports (live-build 3.x adds it by default)
+echo "🔧 Fixing sources.list to exclude backports..."
+cat > "${BUILD_DIR}/config/archives/live.list.chroot" << 'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+EOF
+
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"
