@@ -55,6 +55,8 @@ echo "🧹 Cleaning previous build..."
 cd "${BUILD_DIR}"
 lb clean --purge 2>/dev/null || true
 rm -rf cache chroot binary .build 2>/dev/null || true
+# Remove live-build system cache (may contain stale Ubuntu bootstrap)
+sudo rm -rf /var/cache/live/build 2>/dev/null || true
 
 # Configure
 echo "⚙️  Configuring live-build..."
