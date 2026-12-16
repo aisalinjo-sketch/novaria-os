@@ -140,6 +140,10 @@ sudo rm -rf /var/lib/live 2>/dev/null || true
 sudo rm -rf "${LB_CACHE}/bootstrap" 2>/dev/null || true
 sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 
+# Also clean bootstrap cache via live-build command
+echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
+lb_bootstrap_cache clean 2>/dev/null || true
+
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"
