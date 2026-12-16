@@ -4,7 +4,8 @@
   <img src="https://img.shields.io/badge/base-Debian%2013%20(Trixie)-A81D33?style=for-the-badge&logo=debian&logoColor=white" alt="Debian Base">
   <img src="https://img.shields.io/badge/desktop-KDE%20Plasma%206-1B7FE0?style=for-the-badge&logo=kde&logoColor=white" alt="KDE Plasma">
   <img src="https://img.shields.io/badge/arch-amd64-00D4FF?style=for-the-badge" alt="Architecture">
-  <img src="https://img.shields.io/badge/license-GPL--3.0-or-later-00D4FF?style=for-the-badge" alt="License">
+ 
+ 
 </p>
 
 <p align="center">
@@ -30,24 +31,7 @@ Most Linux distros choose: **bloat** or **bare bones**. Novaria chooses **craft*
 
 ---
 
-## Quick Start
-
-```bash
-# 1. Download the latest ISO
-# (GitHub Releases → novaria-os-YYYYMMDD-amd64.iso)
-
-# 2. Verify checksum
-sha256sum -c novaria-os-YYYYMMDD-amd64.iso.sha256
-
-# 3. Write to USB (replace /dev/sdX!)
-sudo dd if=novaria-os-YYYYMMDD-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
-
-# 4. Boot. That's it.
-```
-
-**Live user**: `live` (no password, auto-login, passwordless sudo)
-
----
+ 
 
 ## What's Inside
 
@@ -120,44 +104,8 @@ sudo dd if=novaria-os-YYYYMMDD-amd64.iso of=/dev/sdX bs=4M status=progress conv=
 
 ---
 
-## Build Your Own ISO
-
-### Prerequisites (Linux host)
-```bash
-sudo apt update && sudo apt install -y live-build live-boot live-config \
-    dpkg-dev fakeroot qemu-system-x86_64 docker.io
-```
-
-### Build Steps
-```bash
-git clone https://github.com/aisalinjo-sketch/novaria-os.git
-cd novaria-os
-
-# 1. Build branding packages
-cd novaria-branding
-chmod +x packaging/create-debs.sh
-./packaging/create-debs.sh
-
-# 2. Build ISO (15-30 min, requires root)
-cd ../novaria-livebuild
-chmod +x build.sh
-sudo ./build.sh
-
-# 3. Output
-ls -lh ../novaria-iso-output/
-# novaria-os-20251216-amd64.iso
-# novaria-os-20251216-amd64.iso.sha256
-```
-
-### Build in Docker (macOS / non-Debian hosts)
-```bash
-cd novaria-livebuild
-docker build -t novaria-builder .
-docker run --rm --privileged \
-  -v "$(pwd)/../novaria-iso-output:/workspace/novaria-iso-output" \
-  -v "$(pwd):/workspace" \
-  novaria-builder bash -c "cd /workspace && sudo ./build.sh"
-```
+ 
+ 
 
 ---
 
@@ -191,50 +139,8 @@ novaria-os/
 
 ---
 
-## Customize
-
-### Add/Remove Packages
-Edit `novaria-livebuild/config/package-lists/`:
-- `novaria.list.chroot` — Base system
-- `plasma.list.chroot` — KDE Plasma
-- `apps.list.chroot` — Developer apps
-- `branding.list.chroot` — Novaria themes
-
-### Modify Branding
-Replace assets in `novaria-branding/` → rebuild packages → rebuild ISO.
-
-### Hook Into Build
-Add scripts to `novaria-livebuild/config/hooks/`:
-- `chroot/` — Runs during package install
-- `live/` — Runs on live boot
-
----
-
-## Test Without Hardware
-
-```bash
-# Quick boot test
-qemu-system-x86_64 -m 4G -cpu host -enable-kvm \
-    -cdrom novaria-iso-output/novaria-os-YYYYMMDD-amd64.iso
-
-# With persistent disk
-qemu-img create -f qcow2 novaria.qcow2 50G
-qemu-system-x86_64 -m 8G -cpu host -enable-kvm \
-    -drive file=novaria.qcow2,format=qcow2 \
-    -cdrom novaria-iso-output/novaria-os-YYYYMMDD-amd64.iso
-```
-
----
-
-## Roadmap
-
-- [ ] ARM64 build support
-- [ ] OSTree-based immutable variant
-- [ ] Nix package manager integration
-- [ ] Automated nightly builds via GitHub Actions
-- [ ] Hardware enablement kernels (Surface, Framework, Apple Silicon)
-- [ ] Offline documentation browser
-
+ 
+ 
 ---
 
 ## Contributing
@@ -254,7 +160,7 @@ qemu-system-x86_64 -m 8G -cpu host -enable-kvm \
 
 ```
 Novaria OS
-Copyright (C) 2025 Novaria OS Team
+Copyright (C) 2026 Novaria OS Team
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
