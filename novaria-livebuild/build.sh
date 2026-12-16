@@ -29,18 +29,11 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-# Purge and reinstall live-build from Debian to avoid Ubuntu bootstrap cache
-echo "📦 Reinstalling live-build from Debian..."
-apt-get purge -y live-build live-boot live-config 2>/dev/null || true
-apt-get autoremove -y 2>/dev/null || true
-rm -rf /var/cache/live /var/lib/live 2>/dev/null || true
-
-# Add Debian repository for live-build
-echo "deb http://deb.debian.org/debian trixie main" > /etc/apt/sources.list.d/debian-live-build.list
-apt-get update
-apt-get install -y -t trixie live-build live-boot live-config
-rm /etc/apt/sources.list.d/debian-live-build.list
-apt-get update
+# Check live-build
+if ! command -v lb &> /dev/null; then
+    echo "📦 Installing live-build..."
+    apt-get update && apt-get install -y live-build live-boot live-config
+fi
 
 # Check branding packages
 echo "📦 Copying branding packages..."
@@ -151,19 +144,20 @@ sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
 lb_bootstrap_cache clean 2>/dev/null || true
 
-# Add bootstrap_postinst hook to fix sources.list right after bootstrap
-echo "🔧 Adding bootstrap_postinst hook to fix sources.list..."
-mkdir -p "${BUILD_DIR}/config/hooks"
-cat > "${BUILD_DIR}/config/hooks/fix-sources.hook.bootstrap_postinst" << 'EOF'
+# Create wrapper for lb_bootstrap_debootstrap to fix sources.list first
+echo "🔧 Creating lb_bootstrap_debootstrap wrapper..."
+cat > /usr/local/bin/lb_bootstrap_debootstrap << 'WRAPPER_EOF'
 #!/bin/bash
-# Fix sources.list after bootstrap cache restore
+# Wrapper to fix sources.list before debootstrap runs
+echo "Fixing sources.list before debootstrap..."
 cat > /etc/apt/sources.list << 'SOURCES_EOF'
 deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
 SOURCES_EOF
-echo "Fixed sources.list in bootstrap_postinst hook"
-EOF
-chmod +x "${BUILD_DIR}/config/hooks/fix-sources.hook.bootstrap_postinst"
+# Call the real lb_bootstrap_debootstrap
+exec /usr/lib/live/build/bootstrap_debootstrap "$@"
+WRAPPER_EOF
+chmod +x /usr/local/bin/lb_bootstrap_debootstrap
 
 # Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
