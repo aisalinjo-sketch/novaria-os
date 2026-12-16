@@ -29,11 +29,18 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-# Check live-build
-if ! command -v lb &> /dev/null; then
-    echo "📦 Installing live-build..."
-    apt-get update && apt-get install -y live-build live-boot live-config
-fi
+# Purge and reinstall live-build from Debian to avoid Ubuntu bootstrap cache
+echo "📦 Reinstalling live-build from Debian..."
+apt-get purge -y live-build live-boot live-config 2>/dev/null || true
+apt-get autoremove -y 2>/dev/null || true
+rm -rf /var/cache/live /var/lib/live 2>/dev/null || true
+
+# Add Debian repository for live-build
+echo "deb http://deb.debian.org/debian trixie main" > /etc/apt/sources.list.d/debian-live-build.list
+apt-get update
+apt-get install -y -t trixie live-build live-boot live-config
+rm /etc/apt/sources.list.d/debian-live-build.list
+apt-get update
 
 # Check branding packages
 echo "📦 Copying branding packages..."
