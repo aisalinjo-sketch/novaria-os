@@ -144,59 +144,27 @@ sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
 lb_bootstrap_cache clean 2>/dev/null || true
 
-# Build - run steps manually to fix sources.list after bootstrap cache restore
+# Add bootstrap_postinst hook to fix sources.list right after bootstrap
+echo "🔧 Adding bootstrap_postinst hook to fix sources.list..."
+mkdir -p "${BUILD_DIR}/config/hooks"
+cat > "${BUILD_DIR}/config/hooks/fix-sources.hook.bootstrap_postinst" << 'EOF'
+#!/bin/bash
+# Fix sources.list after bootstrap cache restore
+cat > /etc/apt/sources.list << 'SOURCES_EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+SOURCES_EOF
+echo "Fixed sources.list in bootstrap_postinst hook"
+EOF
+chmod +x "${BUILD_DIR}/config/hooks/fix-sources.hook.bootstrap_postinst"
+
+# Build
 echo "🔨 Building ISO (this may take 15-30 minutes)..."
 echo "   Build directory: ${BUILD_DIR}"
 echo "   Output directory: ${OUTPUT_DIR}"
 echo
 
-# Run bootstrap steps manually to intercept between cache restore and debootstrap
-echo "📦 Running bootstrap..."
-lb_bootstrap_cache restore 2>/dev/null || true
-lb_bootstrap_copy
-
-# Fix sources.list in chroot after bootstrap cache restore (before debootstrap)
-echo "🔧 Fixing sources.list in chroot after bootstrap..."
-cat > "${BUILD_DIR}/chroot/etc/apt/sources.list" << 'EOF'
-deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
-EOF
-
-# Continue with debootstrap
-lb_bootstrap_debootstrap
-
-# Run remaining build steps
-echo "📦 Running remaining build steps..."
-lb_chroot
-lb_binary
-
-# Check result
-if [[ -f "${BUILD_DIR}/live-image-amd64.hybrid.iso" ]]; then
-    ISO_NAME="novaria-os-$(date +%Y%m%d)-amd64.iso"
-    mv "${BUILD_DIR}/live-image-amd64.hybrid.iso" "${OUTPUT_DIR}/${ISO_NAME}"
-
-    # Generate checksums
-    cd "${OUTPUT_DIR}"
-    sha256sum "${ISO_NAME}" > "${ISO_NAME}.sha256"
-
-    echo
-    echo "╔══════════════════════════════════════════════════════════════╗"
-    echo "║  ✓ ISO build successful!                                      ║"
-    echo "║                                                              ║"
-    echo "║  Output: ${OUTPUT_DIR}/${ISO_NAME}                    ║"
-    echo "║  Size: $(du -h "${OUTPUT_DIR}/${ISO_NAME}" | cut -f1)                                        ║"
-    echo "║  SHA256: $(cat "${OUTPUT_DIR}/${ISO_NAME}.sha256" | cut -d' ' -f1)                                    ║"
-    echo "║                                                              ║"
-    echo "║  Test with:                                                   ║"
-    echo "║    qemu-system-x86_64 -m 4G -cdrom ${OUTPUT_DIR}/${ISO_NAME}  ║"
-    echo "║                                                              ║"
-    echo "║  Write to USB:                                                ║"
-    echo "║    sudo dd if=${OUTPUT_DIR}/${ISO_NAME} of=/dev/sdX bs=4M status=progress  ║"
-    echo "╚═══════════════════════════════════════════════════════════════════╝"
-else
-    echo "❌ Build failed. Check ${OUTPUT_DIR}/build.log for details."
-    exit 1
-fi
+lb build 2>&1 | tee "${OUTPUT_DIR}/build.log"
 
 # Check result
 if [[ -f "${BUILD_DIR}/live-image-amd64.hybrid.iso" ]]; then
