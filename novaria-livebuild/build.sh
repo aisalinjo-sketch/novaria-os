@@ -53,7 +53,8 @@ mkdir -p "${OUTPUT_DIR}"
 # Clean previous build
 echo "🧹 Cleaning previous build..."
 cd "${BUILD_DIR}"
-lb clean --all 2>/dev/null || true
+lb clean --purge 2>/dev/null || true
+rm -rf cache chroot binary .build 2>/dev/null || true
 
 # Configure
 echo "⚙️  Configuring live-build..."
