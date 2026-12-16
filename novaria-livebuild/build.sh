@@ -71,13 +71,11 @@ sudo rm -rf /var/cache/live 2>/dev/null || true
 sudo rm -rf /var/lib/live 2>/dev/null || true
 sudo rm -rf /tmp/live 2>/dev/null || true
 
-# Set live-build cache to local empty directory to avoid runner image cache
-export LB_CACHE="${BUILD_DIR}/.lb-cache"
-export LB_BOOTSTRAP_CACHE="${BUILD_DIR}/.lb-bootstrap-cache"
-export LB_CACHE_PACKAGES="${BUILD_DIR}/.lb-package-cache"
-export LB_CACHE_STAGES="${BUILD_DIR}/.lb-stage-cache"
-rm -rf "${LB_CACHE}" "${LB_BOOTSTRAP_CACHE}" "${LB_CACHE_PACKAGES}" "${LB_CACHE_STAGES}" 2>/dev/null || true
-mkdir -p "${LB_CACHE}" "${LB_BOOTSTRAP_CACHE}" "${LB_CACHE_PACKAGES}" "${LB_CACHE_STAGES}"
+# Disable live-build cache (--cache only accepts true/false in v3.x)
+export LB_CACHE="false"
+export LB_BOOTSTRAP_CACHE="false"
+export LB_CACHE_PACKAGES="false"
+export LB_CACHE_STAGES="false"
 
 # Clean previous build
 echo "🧹 Cleaning previous build..."
@@ -152,8 +150,6 @@ EOF
 echo "🧹 Removing bootstrap cache..."
 sudo rm -rf /var/cache/live 2>/dev/null || true
 sudo rm -rf /var/lib/live 2>/dev/null || true
-sudo rm -rf "${LB_CACHE}/bootstrap" 2>/dev/null || true
-sudo rm -rf "${LB_BOOTSTRAP_CACHE}" 2>/dev/null || true
 
 # Also clean bootstrap cache via live-build command
 echo "🧹 Cleaning bootstrap cache via lb_bootstrap_cache..."
