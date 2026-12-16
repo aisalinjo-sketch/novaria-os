@@ -184,10 +184,15 @@ echo
 
 lb build 2>&1 | tee "${OUTPUT_DIR}/build.log"
 
+# Find the ISO (may be in build dir or current dir)
+echo "🔍 Looking for ISO file..."
+find "${BUILD_DIR}" -name "*.iso" -type f 2>/dev/null | head -5
+ISO_FILE=$(find "${BUILD_DIR}" -name "live-image-*.hybrid.iso" -type f 2>/dev/null | head -1)
+
 # Check result
-if [[ -f "${BUILD_DIR}/live-image-amd64.hybrid.iso" ]]; then
+if [[ -n "${ISO_FILE}" && -f "${ISO_FILE}" ]]; then
     ISO_NAME="novaria-os-$(date +%Y%m%d)-amd64.iso"
-    mv "${BUILD_DIR}/live-image-amd64.hybrid.iso" "${OUTPUT_DIR}/${ISO_NAME}"
+    mv "${ISO_FILE}" "${OUTPUT_DIR}/${ISO_NAME}"
 
     # Generate checksums
     cd "${OUTPUT_DIR}"
