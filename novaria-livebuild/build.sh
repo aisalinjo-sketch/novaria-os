@@ -93,8 +93,17 @@ cat > "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives" << 'EOF'
 # Remove backports from sources.list after it's generated
 sed -i '/backports/d' /etc/apt/sources.list
 sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
+echo "Fixed sources.list:"
+cat /etc/apt/sources.list
 EOF
 chmod +x "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives"
+
+# Generate Packages index for local packages
+echo "🔧 Generating Packages index for local packages..."
+mkdir -p "${BUILD_DIR}/config/packages.chroot"
+cd "${BUILD_DIR}/config/packages.chroot"
+dpkg-scanpackages . /dev/null > Packages 2>/dev/null || true
+gzip -k -f Packages 2>/dev/null || true
 
 # Allow unsigned local packages - add trusted=yes to sources.list entry
 echo "🔧 Configuring trusted local packages..."
