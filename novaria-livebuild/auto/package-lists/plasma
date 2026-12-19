@@ -1,11 +1,7 @@
-# Novaria OS - KDE Plasma 6 Desktop (Debian 13 Trixie)
-# Plasma 6 core meta-packages
 plasma-desktop
 plasma-workspace
 plasma-workspace-wayland
 kde-plasma-desktop
-
-# Plasma core components
 plasma-systemmonitor
 plasma-firewall
 plasma-nm
@@ -27,8 +23,6 @@ plasma-runners-addons
 plasma-sdk
 plasma-thunderbolt
 plasma-wallpapers-addons
-
-# KWin
 kwin-x11
 kwin-wayland
 kwin-common
@@ -36,12 +30,8 @@ kwin-decoration
 kwin-wayland-backend-drm
 kwin-wayland-backend-wayland
 kwin-wayland-backend-x11
-
-# System settings
 systemsettings
 kinfocenter
-
-# File management
 dolphin
 dolphin-plugins
 konqueror
@@ -52,17 +42,11 @@ kio-fuse
 ark
 filelight
 kfind
-
-# Terminal
 konsole
 konsole-kpart
-
-# Editor
 kate
 kwrite
 ktexteditor-katepart
-
-# Apps
 kcalc
 kcharselect
 kcolorchooser
@@ -79,8 +63,6 @@ okular
 spectacle
 print-manager
 skanlite
-
-# Settings & utilities
 kcron
 kde-style-breeze
 kde-style-breeze-qt6
@@ -107,8 +89,6 @@ powerdevil-data
 powerdevil-configcommon
 xdg-desktop-portal-kde
 xdg-desktop-portal-gtk
-
-# KDE Frameworks 6 libraries (Plasma 6 uses KF6)
 libkf6activities6
 libkf6activitiesstats1
 libkf6activitymanagerd6
@@ -198,8 +178,6 @@ libprocesscore10
 libprocessui10
 libtaskmanager6abi1
 libweather-ion8
-
-# QML modules
 qml-module-org-kde-activities
 qml-module-org-kde-bluezqt
 qml-module-org-kde-kcmutils
@@ -216,12 +194,8 @@ qtdeclarative5-kf6kirigami2
 qtdeclarative5-kf6newstuff
 qtdeclarative5-kf6quickaddons
 qtdeclarative5-kf6purpose
-
-# SDDM
 sddm
 sddm-theme-breeze
-
-# Fonts
 fonts-dejavu-core
 fonts-freefont-ttf
 fonts-liberation2
@@ -233,22 +207,16 @@ fonts-roboto-mono
 fonts-hack
 fonts-jetbrains-mono
 fonts-ibm-plex
-
-# Qt6
 qt6-base-dev
 qt6-declarative-dev
 qt6-quickcontrols2-dev
 qt6-svg-dev
 qt6-tools-dev
 qt6-wayland-dev
-
-# Wayland
 wayland-protocols
 libwayland-client0
 libwayland-server0
 libwayland-egl1
-
-# X11 fallback
 xserver-xorg
 xserver-xorg-video-all
 xserver-xorg-input-all
