@@ -117,8 +117,13 @@ cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
 EOF
 
-# Restore hooks
-mkdir -p "${BUILD_DIR}/config/hooks/chroot"
+# Restore all hooks from repo (lb config overwrites them)
+echo "🔧 Restoring hooks from repo..."
+cp -r "${BUILD_DIR}/config/hooks" "${BUILD_DIR}/config/hooks.bak" 2>/dev/null || true
+# Re-create hooks directory structure and copy from repo
+rm -rf "${BUILD_DIR}/config/hooks"
+cp -r "${REPO_ROOT}/novaria-livebuild/config/hooks" "${BUILD_DIR}/config/hooks"
+# Also add our dynamic hook
 cat > "${BUILD_DIR}/config/hooks/chroot/zz-fix-sources.hook.chroot_archives" << 'EOF'
 #!/bin/bash
 # Remove backports from sources.list after it's generated
