@@ -90,6 +90,27 @@ sudo rm -rf /var/lib/live 2>/dev/null || true
 echo "⚙️  Running lb config to process package lists..."
 lb config
 
+# Manually generate package lists in config/package-lists.chroot/ from auto/package-lists/
+# (live-build 3.x should do this automatically but doesn't seem to)
+echo "🔧 Generating package lists for chroot..."
+mkdir -p "${BUILD_DIR}/config/package-lists.chroot"
+for pkg_list in "${BUILD_DIR}/auto/package-lists/"*; do
+    if [[ -f "$pkg_list" ]]; then
+        list_name=$(basename "$pkg_list")
+        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.chroot/${list_name}"
+        echo "  Added package list: ${list_name}"
+    fi
+done
+
+# Also generate for binary (same as chroot for live system)
+mkdir -p "${BUILD_DIR}/config/package-lists.binary"
+for pkg_list in "${BUILD_DIR}/auto/package-lists/"*; do
+    if [[ -f "$pkg_list" ]]; then
+        list_name=$(basename "$pkg_list")
+        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.binary/${list_name}"
+    fi
+done
+
 # Now restore our custom config files (hooks, includes, apt, archives) that lb config overwrote
 echo "🔧 Restoring custom config files..."
 
