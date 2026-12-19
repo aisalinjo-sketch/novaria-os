@@ -77,74 +77,26 @@ export LB_BOOTSTRAP_CACHE="false"
 export LB_CACHE_PACKAGES="false"
 export LB_CACHE_STAGES="false"
 
-# Clean previous build
-echo "🧹 Cleaning previous build..."
+# Clean previous build (but keep config/ directory!)
+echo "🧹 Cleaning previous build artifacts..."
 cd "${BUILD_DIR}"
-lb clean --purge 2>/dev/null || true
+# DON'T use lb clean --purge - it deletes config/ directory!
+# Just remove build artifacts
 rm -rf cache chroot binary .build 2>/dev/null || true
 
-# Configure
-echo "⚙️  Configuring live-build..."
-lb config
+# Remove any bootstrap cache
+sudo rm -rf /var/cache/live 2>/dev/null || true
+sudo rm -rf /var/lib/live 2>/dev/null || true
 
-# Fix sources.list to exclude backports (live-build 3.x adds it by default)
-echo "🔧 Fixing sources.list to exclude backports..."
-mkdir -p "${BUILD_DIR}/config/archives"
-cat > "${BUILD_DIR}/config/archives/live.list.bootstrap" << 'EOF'
-deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
-EOF
-cat > "${BUILD_DIR}/config/archives/live.list.chroot" << 'EOF'
-deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
-EOF
-
-# Ensure gpg is installed in chroot for package verification
-echo "🔧 Adding gpg to package list..."
-mkdir -p "${BUILD_DIR}/config/package-lists"
-cat > "${BUILD_DIR}/config/package-lists/novaria.list.chroot" << 'EOF'
-gpg
-EOF
-
-# Override sources.list after lb config to remove backports
-echo "🔧 Overriding main sources.list..."
-cat > "${BUILD_DIR}/config/archives/live.list" << 'EOF'
-deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
-deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
-EOF
-
-# Add hook to remove backports from sources.list AFTER chroot_archives phase (before apt update)
-echo "🔧 Adding hook to fix sources.list in chroot_archives phase..."
-mkdir -p "${BUILD_DIR}/config/hooks"
-cat > "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives" << 'EOF'
-#!/bin/bash
-# Remove backports from sources.list after it's generated
-sed -i '/backports/d' /etc/apt/sources.list
-sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
-echo "Fixed sources.list:"
-cat /etc/apt/sources.list
-EOF
-chmod +x "${BUILD_DIR}/config/hooks/zz-fix-sources.hook.chroot_archives"
-
-# Generate Packages index for local packages
+# Ensure local packages index exists (for branding .deb files)
 echo "🔧 Generating Packages index for local packages..."
 mkdir -p "${BUILD_DIR}/config/packages.chroot"
 cd "${BUILD_DIR}/config/packages.chroot"
 dpkg-scanpackages . /dev/null > Packages 2>/dev/null || true
 gzip -k -f Packages 2>/dev/null || true
 
-# Allow unsigned local packages - add trusted=yes to sources.list entry
-echo "🔧 Configuring trusted local packages..."
-mkdir -p "${BUILD_DIR}/config/archives"
-cat > "${BUILD_DIR}/config/archives/live-local.list.chroot" << 'EOF'
-deb [trusted=yes] file:/root/packages ./
-EOF
-
-# Also add apt config for unauthenticated
-mkdir -p "${BUILD_DIR}/config/apt"
-cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
-APT::Get::AllowUnauthenticated "true";
-EOF
+# Use pre-existing config/ from repo - DON'T run lb config (it overwrites our config)
+echo "⚙️  Using pre-configured config/ from repo..."
 
 # Remove bootstrap cache right before build (runner image may have pre-populated cache)
 echo "🧹 Removing bootstrap cache..."

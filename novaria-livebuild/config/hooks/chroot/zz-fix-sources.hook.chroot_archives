@@ -1,0 +1,6 @@
+#!/bin/bash
+# Remove backports from sources.list after it's generated
+sed -i '/backports/d' /etc/apt/sources.list
+sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
+echo "Fixed sources.list:"
+cat /etc/apt/sources.list
