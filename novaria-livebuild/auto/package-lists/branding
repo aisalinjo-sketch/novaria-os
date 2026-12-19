@@ -1,0 +1,12 @@
+# Novaria OS - Branding packages (installed from local .deb files)
+# These will be built from novaria-branding packages and placed in config/packages.chroot/
+
+novaria-plasma-theme
+novaria-sddm-theme
+novaria-ksplash-theme
+novaria-lockscreen-theme
+novaria-plymouth-theme
+novaria-calamares-branding
+novaria-grub-theme
+novaria-wallpapers
+novaria-design-tokens

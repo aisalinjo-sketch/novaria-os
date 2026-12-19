@@ -27,5 +27,4 @@ lb config noauto \
     --mode debian \
     --system live \
     --security false \
-    --package-lists "apps branding live novaria plasma" \
     "${@}"
