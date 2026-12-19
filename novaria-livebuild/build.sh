@@ -119,7 +119,8 @@ EOF
 
 # Restore all hooks from repo (lb config overwrites them)
 echo "🔧 Restoring hooks from repo..."
-# Copy from the original repo checkout (REPO_ROOT), not the recreated config/
+# Remove the hooks directory created by lb config, then copy from repo
+rm -rf "${BUILD_DIR}/config/hooks"
 cp -r "${REPO_ROOT}/novaria-livebuild/config/hooks" "${BUILD_DIR}/config/hooks"
 # Also add our dynamic hook
 cat > "${BUILD_DIR}/config/hooks/chroot/zz-fix-sources.hook.chroot_archives" << 'EOF'
