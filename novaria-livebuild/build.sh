@@ -86,6 +86,12 @@ rm -rf cache chroot binary .build 2>/dev/null || true
 sudo rm -rf /var/cache/live 2>/dev/null || true
 sudo rm -rf /var/lib/live 2>/dev/null || true
 
+# Backup hooks from repo BEFORE lb config overwrites them
+echo "🔧 Backing up hooks from repo..."
+HOOKS_BACKUP="/tmp/novaria-hooks-backup"
+rm -rf "${HOOKS_BACKUP}"
+cp -r "${REPO_ROOT}/novaria-livebuild/config/hooks" "${HOOKS_BACKUP}"
+
 # Run lb config FIRST to process package lists from config/package-lists/
 echo "⚙️  Running lb config to set up build environment..."
 lb config
@@ -117,11 +123,10 @@ cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
 APT::Get::AllowUnauthenticated "true";
 EOF
 
-# Restore all hooks from repo (lb config overwrites them)
-echo "🔧 Restoring hooks from repo..."
-# Remove the hooks directory created by lb config, then copy from repo
+# Restore hooks from backup (lb config overwrote them)
+echo "🔧 Restoring hooks from backup..."
 rm -rf "${BUILD_DIR}/config/hooks"
-cp -r "${REPO_ROOT}/novaria-livebuild/config/hooks" "${BUILD_DIR}/config/hooks"
+cp -r "${HOOKS_BACKUP}" "${BUILD_DIR}/config/hooks"
 # Also add our dynamic hook
 cat > "${BUILD_DIR}/config/hooks/chroot/zz-fix-sources.hook.chroot_archives" << 'EOF'
 #!/bin/bash
