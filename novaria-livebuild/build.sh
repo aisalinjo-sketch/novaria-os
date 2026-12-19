@@ -77,16 +77,57 @@ export LB_BOOTSTRAP_CACHE="false"
 export LB_CACHE_PACKAGES="false"
 export LB_CACHE_STAGES="false"
 
-# Clean previous build (but keep config/ directory!)
+# Clean previous build artifacts (keep config/ for lb config to read package lists)
 echo "🧹 Cleaning previous build artifacts..."
 cd "${BUILD_DIR}"
-# DON'T use lb clean --purge - it deletes config/ directory!
-# Just remove build artifacts
 rm -rf cache chroot binary .build 2>/dev/null || true
 
 # Remove any bootstrap cache
 sudo rm -rf /var/cache/live 2>/dev/null || true
 sudo rm -rf /var/lib/live 2>/dev/null || true
+
+# Run lb config FIRST to process package lists from config/package-lists/
+echo "⚙️  Running lb config to process package lists..."
+lb config
+
+# Now restore our custom config files (hooks, includes, apt, archives) that lb config overwrote
+echo "🔧 Restoring custom config files..."
+
+# Restore archives config (sources.list)
+mkdir -p "${BUILD_DIR}/config/archives"
+cat > "${BUILD_DIR}/config/archives/live.list.bootstrap" << 'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+EOF
+cat > "${BUILD_DIR}/config/archives/live.list.chroot" << 'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+EOF
+cat > "${BUILD_DIR}/config/archives/live.list" << 'EOF'
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+EOF
+cat > "${BUILD_DIR}/config/archives/live-local.list.chroot" << 'EOF'
+deb [trusted=yes] file:/root/packages ./
+EOF
+
+# Restore apt config
+mkdir -p "${BUILD_DIR}/config/apt"
+cat > "${BUILD_DIR}/config/apt/99local-trusted" << 'EOF'
+APT::Get::AllowUnauthenticated "true";
+EOF
+
+# Restore hooks
+mkdir -p "${BUILD_DIR}/config/hooks/chroot"
+cat > "${BUILD_DIR}/config/hooks/chroot/zz-fix-sources.hook.chroot_archives" << 'EOF'
+#!/bin/bash
+# Remove backports from sources.list after it's generated
+sed -i '/backports/d' /etc/apt/sources.list
+sed -i '/backports/d' /etc/apt/sources.list.d/*.list 2>/dev/null || true
+echo "Fixed sources.list:"
+cat /etc/apt/sources.list
+EOF
+chmod +x "${BUILD_DIR}/config/hooks/chroot/zz-fix-sources.hook.chroot_archives"
 
 # Ensure local packages index exists (for branding .deb files)
 echo "🔧 Generating Packages index for local packages..."
@@ -95,10 +136,7 @@ cd "${BUILD_DIR}/config/packages.chroot"
 dpkg-scanpackages . /dev/null > Packages 2>/dev/null || true
 gzip -k -f Packages 2>/dev/null || true
 
-# Use pre-existing config/ from repo - DON'T run lb config (it overwrites our config)
-echo "⚙️  Using pre-configured config/ from repo..."
-
-# Remove bootstrap cache right before build (runner image may have pre-populated cache)
+# Remove bootstrap cache right before build
 echo "🧹 Removing bootstrap cache..."
 sudo rm -rf /var/cache/live 2>/dev/null || true
 sudo rm -rf /var/lib/live 2>/dev/null || true
