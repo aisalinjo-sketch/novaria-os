@@ -97,8 +97,8 @@ mkdir -p "${BUILD_DIR}/config/package-lists.chroot"
 for pkg_list in "${BUILD_DIR}/auto/package-lists/"*; do
     if [[ -f "$pkg_list" ]]; then
         list_name=$(basename "$pkg_list")
-        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.chroot/${list_name}"
-        echo "  Added package list: ${list_name}"
+        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.chroot/${list_name}.list"
+        echo "  Added package list: ${list_name}.list"
     fi
 done
 
@@ -107,8 +107,16 @@ mkdir -p "${BUILD_DIR}/config/package-lists.binary"
 for pkg_list in "${BUILD_DIR}/auto/package-lists/"*; do
     if [[ -f "$pkg_list" ]]; then
         list_name=$(basename "$pkg_list")
-        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.binary/${list_name}"
+        cp "$pkg_list" "${BUILD_DIR}/config/package-lists.binary/${list_name}.list"
     fi
+done
+
+# Debug: show what package lists were created
+echo "🔍 Package lists in config/package-lists.chroot/:"
+ls -la "${BUILD_DIR}/config/package-lists.chroot/"
+for f in "${BUILD_DIR}/config/package-lists.chroot/"*; do
+    echo "  --- $(basename "$f") ---"
+    head -5 "$f"
 done
 
 # Now restore our custom config files (hooks, includes, apt, archives) that lb config overwrote
